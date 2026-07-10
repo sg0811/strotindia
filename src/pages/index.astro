@@ -6,6 +6,7 @@ import ProcessFlow from "../components/ProcessFlow.astro";
 import NumberedStep from "../components/NumberedStep.astro";
 import PathwayCard from "../components/PathwayCard.astro";
 import Callout from "../components/Callout.astro";
+import LogoMark from "../components/LogoMark.astro";
 
 const genericSteps = [
   { label: "Collect", icon: "box" as const },
@@ -30,7 +31,10 @@ const strotSteps = [
   <!-- B: Hero -->
   <section class="section hero">
     <div class="container hero__inner">
-      <p class="eyebrow">STROT · From Sources to Resources</p>
+      <div class="hero__brand">
+        <LogoMark height={44} />
+        <p class="eyebrow hero__eyebrow">STROT · From Sources to Resources</p>
+      </div>
       <h1>The book you no longer need may be exactly what another learner is looking for.</h1>
       <p class="prose hero__lede">
         STROT connects useful academic books and learning resources with students who need
@@ -286,6 +290,8 @@ const strotSteps = [
 <style>
   .hero { padding-top: var(--space-9); padding-bottom: var(--space-9); }
   .hero__inner { max-width: 46rem; }
+  .hero__brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
+  .hero__eyebrow { margin: 0; }
   .hero h1 { font-size: var(--text-3xl); margin-bottom: var(--space-5); }
   .hero__lede { font-size: var(--text-md); color: var(--color-ink-soft); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }

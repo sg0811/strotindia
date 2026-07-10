@@ -1,0 +1,15 @@
+---
+interface Props {
+  height?: number;
+  alt?: string;
+}
+const { height = 32, alt = "" } = Astro.props;
+---
+
+<img
+  src="/images/logo-icon.png"
+  alt={alt}
+  height={height}
+  style={`height:${height}px; width:auto;`}
+  aria-hidden={alt === "" ? "true" : undefined}
+/>

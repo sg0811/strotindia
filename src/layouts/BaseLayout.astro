@@ -20,13 +20,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://strotind
     <title>{title} · STROT</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="STROT" />
     <meta property="og:title" content={`${title} · STROT`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={new URL("/images/logo-full.png", Astro.site ?? "https://strotindia.org")} />
 
     <meta name="twitter:card" content="summary" />
   </head>
