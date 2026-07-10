@@ -1,0 +1,45 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon?: Parameters<typeof Icon>[0]["name"];
+}
+const { icon = "book" } = Astro.props;
+---
+
+<div class="callout-banner">
+  <span class="callout-banner__icon"><Icon name={icon} size={26} /></span>
+  <p class="callout-banner__text"><slot /></p>
+</div>
+
+<style>
+  .callout-banner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    background: var(--color-green-soft);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .callout-banner__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-bg-raised);
+    color: var(--color-green-ink);
+  }
+  .callout-banner__text {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    color: var(--color-green-ink);
+    margin: 0;
+    max-width: none;
+  }
+  @media (max-width: 560px) {
+    .callout-banner { flex-direction: column; text-align: center; gap: var(--space-3); }
+  }
+</style>

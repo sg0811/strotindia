@@ -1,0 +1,32 @@
+---
+interface Props {
+  number: number;
+  title: string;
+}
+const { number, title } = Astro.props;
+---
+
+<div class="numbered-step">
+  <span class="numbered-step__num">{number}</span>
+  <h3 class="numbered-step__title">{title}</h3>
+  <p class="numbered-step__body"><slot /></p>
+</div>
+
+<style>
+  .numbered-step { text-align: left; }
+  .numbered-step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-green);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+  }
+  .numbered-step__title { font-size: var(--text-md); margin-bottom: var(--space-2); }
+  .numbered-step__body { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+</style>

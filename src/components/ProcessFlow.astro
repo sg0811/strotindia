@@ -1,0 +1,84 @@
+---
+import Icon from "./Icon.astro";
+
+interface Step {
+  label: string;
+  icon: Parameters<typeof Icon>[0]["name"];
+}
+interface Props {
+  caption: string;
+  steps: Step[];
+  variant?: "generic" | "strot";
+}
+const { caption, steps, variant = "generic" } = Astro.props;
+---
+
+<div class:list={["process-flow", variant === "strot" && "process-flow--strot"]}>
+  <p class="process-flow__caption">{caption}</p>
+  <ol class="process-flow__steps">
+    {steps.map((step, i) => (
+      <>
+        <li class="process-flow__step">
+          <span class="process-flow__icon"><Icon name={step.icon} size={20} /></span>
+          <span class="process-flow__label">{step.label}</span>
+        </li>
+        {i < steps.length - 1 && (
+          <li class="process-flow__arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></li>
+        )}
+      </>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .process-flow { margin-bottom: var(--space-6); }
+  .process-flow__caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    margin-bottom: var(--space-3);
+  }
+  .process-flow--strot .process-flow__caption { color: var(--color-green); }
+  .process-flow__steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .process-flow__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: 6.5rem;
+    text-align: center;
+  }
+  .process-flow__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-bg-alt);
+    color: var(--color-ink-soft);
+    border: 1px solid var(--color-line);
+  }
+  .process-flow--strot .process-flow__icon {
+    background: var(--color-green);
+    color: #fff;
+    border-color: var(--color-green);
+  }
+  .process-flow__label { font-size: var(--text-xs); font-weight: 600; color: var(--color-ink); }
+  .process-flow__arrow { color: var(--color-ink-faint); flex: none; }
+
+  @media (max-width: 640px) {
+    .process-flow__steps { justify-content: flex-start; }
+    .process-flow__arrow { transform: rotate(90deg); }
+  }
+</style>

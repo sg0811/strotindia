@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqItem from "../components/FaqItem.astro";
+import FormComingSoon from "../components/FormComingSoon.astro";
 ---
 
 <BaseLayout
@@ -10,15 +12,99 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container prose">
       <p class="eyebrow">For Schools &amp; Teachers</p>
       <h1>Help us find the need. We will help find the resource.</h1>
+      <p>You know the learner. The community may have the resource. STROT can help connect the two.</p>
       <p>
-        You know the learner. The community may have the resource. STROT can help connect the
-        two — as a requirement-identification partner, not just a QR code to distribute.
+        Teachers are often closest to student learning needs. STROT doesn't want to decide
+        from a distance who needs what — we want to work with educators who understand
+        student goals, academic context, examination preparation, subject requirements, and
+        whether a particular resource would genuinely help.
       </p>
-      <p class="field-hint">
-        Phase 1 shell — narrative section and the native School Partnership form (§17) are
-        built in Phases 2–3.
-      </p>
-      <a href="/" class="btn btn-tertiary">Back to Home</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow prose">What we ask</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>What STROT asks</h3>
+          <ol>
+            <li>Nominate a teacher or coordinator</li>
+            <li>Identify specific resource requirements</li>
+            <li>Help students submit requests</li>
+            <li>Support lightweight validation</li>
+            <li>Help coordinate handovers where appropriate</li>
+            <li>Provide simple feedback after successful matches</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>What STROT doesn't ask</h3>
+          <ul>
+            <li>No financial contribution</li>
+            <li>No large administrative workload</li>
+            <li>No storage of books at the school unless mutually agreed</li>
+            <li>No public disclosure of student circumstances</li>
+            <li>No intrusive financial documentation</li>
+          </ul>
+        </div>
+      </div>
+      <p class="prose field-hint">Partnership is designed to require minimal administrative burden: one point of contact, clear requirements, lightweight coordination, and reasonable confirmation of genuine educational use.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <blockquote class="pull-quote">"A book that has completed one student's journey can help another begin theirs."</blockquote>
+      <div class="hero__actions">
+        <a href="#school-form" class="btn btn-primary">Register School Interest</a>
+        <a href="#school-form" class="btn btn-tertiary">Request Resources for Students</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FormComingSoon
+        id="school-form"
+        formName="School Partnership form"
+        bridgeText="email your school name, city, and how you'd like to participate to"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Questions from schools</p>
+      <h2>A few things people usually ask</h2>
+      <div class="faq-list">
+        <FaqItem question="Is there a fee?">
+          <p>No.</p>
+        </FaqItem>
+        <FaqItem question="Does the school need to store books?">
+          <p>Not by default — only if it's mutually agreed for a specific situation.</p>
+        </FaqItem>
+        <FaqItem question="What is expected from the coordinator?">
+          <p>Lightweight need identification, validation and coordination — not a significant
+          time commitment.</p>
+        </FaqItem>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-6) 0 var(--space-4); }
+  .two-col .card h3 { margin-bottom: var(--space-3); }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .pull-quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-xl);
+    color: var(--color-green-ink);
+    margin: 0 0 var(--space-6);
+    border: none;
+    padding: 0;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--color-line); }
+</style>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqItem from "../components/FaqItem.astro";
+import FormComingSoon from "../components/FormComingSoon.astro";
 ---
 
 <BaseLayout
@@ -11,15 +13,71 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="eyebrow">Request Books</p>
       <h1>Looking for a useful book or study resource? Tell us what would help.</h1>
       <p>
-        Specific requests improve matching. Instead of "I need books," tell us your class,
-        subject, board and examination — for example, "Class 12 PCM student preparing for
-        MHT-CET, looking for Mathematics practice material and Physics question banks."
+        Specific requests improve matching. Instead of "I need books," it helps to tell us
+        your class, subject, board and examination — for example:
       </p>
-      <p class="field-hint">
-        Phase 1 shell — narrative section and the native Resource Request form (§11) are built
-        in Phases 2–3.
+      <p class="example-quote">
+        "Class 12 PCM student preparing for MHT-CET, looking for Mathematics practice
+        material and Physics question banks."
       </p>
-      <a href="/" class="btn btn-tertiary">Back to Home</a>
+      <h2>What to expect</h2>
+      <ul>
+        <li>Requests are subject to availability — submitting one does not guarantee fulfilment.</li>
+        <li>STROT may contact you, a parent/guardian, or a school coordinator to follow up.</li>
+        <li>Resources are provided without charge.</li>
+        <li>School or teacher verification is preferred where available, and helps requests move faster.</li>
+      </ul>
+      <a href="#request-form" class="btn btn-secondary">Request Books</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FormComingSoon
+        id="request-form"
+        formName="Resource Request form"
+        bridgeText="email us your class, subjects, and what would genuinely help, at"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Questions from requesters</p>
+      <h2>A few things people usually ask</h2>
+      <div class="faq-list">
+        <FaqItem question="Are resources free?">
+          <p>Yes. STROT does not charge students for matched educational resources.</p>
+        </FaqItem>
+        <FaqItem question="Does submitting a request guarantee books?">
+          <p>No. Fulfilment depends on what's currently available and whether it's a genuine
+          fit for your requirement.</p>
+        </FaqItem>
+        <FaqItem question="Why should I be specific?">
+          <p>Because matching by class, subject and examination substantially improves the
+          chance of finding something genuinely useful for you.</p>
+        </FaqItem>
+        <FaqItem question="Do I need to upload income proof?">
+          <p>No, not in the initial model.</p>
+        </FaqItem>
+        <FaqItem question="Do I need to upload Aadhaar?">
+          <p>No. STROT does not collect Aadhaar under any circumstance.</p>
+        </FaqItem>
+        <FaqItem question="Can my teacher submit or support my request?">
+          <p>Yes — teacher and school involvement is encouraged and often speeds up
+          verification.</p>
+        </FaqItem>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .example-quote {
+    border-left: 3px solid var(--color-green);
+    padding-left: var(--space-4);
+    font-style: italic;
+    color: var(--color-ink-soft);
+  }
+  .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--color-line); }
+</style>

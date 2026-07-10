@@ -1,5 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import StatCard from "../components/StatCard.astro";
+import IconTile from "../components/IconTile.astro";
+import FormComingSoon from "../components/FormComingSoon.astro";
 ---
 
 <BaseLayout
@@ -11,39 +14,191 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="eyebrow">Our Story</p>
       <h1>About STROT</h1>
       <p>
-        STROT began with a simple observation: families of students completing Classes 10 and
-        12 or competitive examinations often have substantial quantities of useful academic
-        material at home, while another group of students is beginning the same journey at
-        approximately the same time — with no simple local way for the two to connect.
+        STROT began with a simple observation. Families of students completing Classes 10
+        and 12 or competitive examinations often have substantial quantities of useful
+        academic material at home. At approximately the same time, another group of students
+        is beginning the same journey.
       </p>
-      <p class="field-hint">
-        Phase 1 shell — Our Story, Vision, Mission, Why the Name, and Operating Principles
-        (§18 A–E) are written in full in Phase 2.
+      <p>
+        Yet there was no simple local mechanism for one family to say "these are the
+        resources we have," and another student or teacher to say "this is what we need."
+        STROT was conceived to create that connection.
+      </p>
+      <p>
+        The initiative begins with books and educational resources, but its underlying
+        principle is broader: useful resources should continue creating value wherever there
+        is a genuine need for them.
       </p>
     </div>
   </section>
 
+  <section class="section">
+    <div class="container">
+      <div class="two-col">
+        <div class="prose">
+          <p class="eyebrow">Vision</p>
+          <p class="lead-line">A community where every useful learning resource can continue its journey to a learner who needs it.</p>
+        </div>
+        <div class="prose">
+          <p class="eyebrow">Mission</p>
+          <p class="lead-line">To build a trusted community network that identifies learning needs and thoughtfully connects useful educational resources with learners who can benefit from them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Why the Name STROT?</p>
+      <h2>From Sources to Resources</h2>
+      <p>
+        STROT draws inspiration from <em>Srot</em> — a source, origin or stream. Every useful
+        resource begins somewhere. Our role is to help it continue its journey toward where
+        it can create value again.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow prose">Operating Principles</p>
+      <div class="card-grid card-grid--3">
+        <IconTile icon="target" title="Need before collection">We start from what's genuinely required, not what's easiest to gather.</IconTile>
+        <IconTile icon="handshake" title="Matching before accumulation">Success is a completed match, not a growing pile.</IconTile>
+        <IconTile icon="recycle" title="Reuse before recycling">Where a resource can still teach, reuse comes first.</IconTile>
+        <IconTile icon="shield" title="Dignity and privacy">Givers and receivers are equals in a continuing learning journey.</IconTile>
+        <IconTile icon="check" title="Minimal data collection">We collect only what's operationally necessary — nothing more.</IconTile>
+        <IconTile icon="users" title="Community participation">Schools, teachers and volunteers make the matching real.</IconTile>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evidence & Sources -->
   <section id="evidence" class="section">
     <div class="container prose">
       <p class="eyebrow">Evidence &amp; Sources</p>
       <h2>What the evidence shows — and what it doesn't</h2>
-      <p class="field-hint">
-        Full evidence content, each claim linked to its source, is written in Phase 9 — see
-        the architecture document for the citation table already on file.
+      <p>
+        Every factual claim on this site is linked to a credible source below. We don't
+        invent statistics, and we don't present assumptions as evidence.
+      </p>
+    </div>
+    <div class="container">
+      <div class="card-grid card-grid--3">
+        <StatCard
+          icon="target"
+          title="Education costs are significant"
+          sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
+          sourceLabel="NSS 2025 survey, via Times of India"
+        >
+          A 2025 government education survey of 52,085 households and 57,742 students found
+          average textbook &amp; stationery spend of ~₹2,002 per student, private coaching
+          participation near one in three students, and average higher-secondary coaching
+          spend of ~₹6,384 per student.
+        </StatCard>
+        <StatCard
+          icon="box"
+          title="Material cost burden"
+          sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
+          sourceLabel="NSS 2025 survey analysis"
+        >
+          One analysis of the same government expenditure data estimates books and stationery
+          at around 40% of total school expenditure for government-school students.
+        </StatCard>
+        <StatCard
+          icon="users"
+          title="Scale of collection drives"
+          sourceHref="https://timesofindia.indiatimes.com/city/ahmedabad/vidyapith-library-drive-collects-4000-books/articleshow/130738844.cms"
+          sourceLabel="Gujarat Vidyapith drive, TOI Ahmedabad"
+        >
+          A recent Gujarat Vidyapith drive collected more than 4,000 books from just over 50
+          donors.
+        </StatCard>
+        <StatCard
+          icon="box"
+          title="Scale of collection drives, cont."
+          sourceHref="https://timesofindia.indiatimes.com/city/ranchi/in-a-month-clothes-and-book-donation-drive-gains-momentum-in-koderma/articleshow/123350294.cms"
+          sourceLabel="Koderma campaign, TOI Ranchi"
+        >
+          A Koderma campaign reported more than 3,500 books and nearly 11,000 clothing items
+          collected in one month, with around 6,000 combined items distributed by the time of
+          reporting.
+        </StatCard>
+        <StatCard
+          icon="recycle"
+          title="A real, valuable recycling ecosystem"
+          sourceHref="https://wastepickersinternational.org/document/organising-and-integrating-the-informal-recycling-sector-in-the-solid-waste-management-sector-india/"
+          sourceLabel="Waste Pickers International"
+        >
+          India's informal recycling ecosystem — waste pickers, kabadiwalas, aggregators and
+          intermediaries — supports an estimated 4 million people.
+        </StatCard>
+        <StatCard
+          icon="leaf"
+          title="Recycling already recovers a lot"
+          sourceHref="https://wastepickersinternational.org/document/organising-and-integrating-the-informal-recycling-sector-in-the-solid-waste-management-sector-india/"
+          sourceLabel="Waste Pickers International"
+        >
+          A Chennai study found nearly 2,000 kabadiwalas collectively sourcing more than 24%
+          of the city's recyclable material, including paper.
+        </StatCard>
+      </div>
+    </div>
+    <div class="container prose evidence-note">
+      <h3>What the evidence does not prove</h3>
+      <p>
+        This evidence does not show that most donated books go to waste, that donation
+        programmes are generally ineffective, or that recycling is wasteful — recycling has
+        real environmental and economic value, and we don't criticise the people and
+        businesses who do it.
+      </p>
+      <p>
+        Several organisations already run structured book banks and redistribution
+        programmes that explicitly sort material by category before directing it to
+        recipients — which itself demonstrates why sorting and matching are operationally
+        necessary, not evidence that donation drives fail. The more defensible claim, and the
+        one STROT is built around, is narrower:
+      </p>
+      <p class="lead-line">
+        "The challenge is not only collecting books. It is matching the right book — for the
+        right class, subject, board and examination — with the student who needs it, at the
+        time they need it."
       </p>
     </div>
   </section>
 
+  <!-- Join Hands -->
   <section id="join-hands" class="section">
     <div class="container prose">
       <p class="eyebrow">Join Hands</p>
       <h2>Help useful resources move forward.</h2>
-      <p class="field-hint">
-        Volunteer appeal and the native Join Hands form (§16) are built in Phases 2–3.
-      </p>
+      <p>There's a way to contribute that fits your time and interest:</p>
+      <ul class="contribution-list">
+        <li>School outreach</li>
+        <li>Donor outreach</li>
+        <li>Housing society outreach</li>
+        <li>Coaching alumni outreach</li>
+        <li>Resource verification</li>
+        <li>Matching coordination</li>
+        <li>Collection-day support</li>
+        <li>Local transportation support</li>
+        <li>Data management</li>
+        <li>Communications</li>
+        <li>Design</li>
+        <li>Technology</li>
+      </ul>
+      <p class="field-hint">No résumé needed for the pilot.</p>
+    </div>
+    <div class="container">
+      <FormComingSoon
+        id="volunteer-form"
+        formName="Join Hands form"
+        bridgeText="tell us your city and how you'd like to help at"
+      />
     </div>
   </section>
 
+  <!-- Contact -->
   <section id="contact" class="section">
     <div class="container prose">
       <p class="eyebrow">Contact</p>
@@ -53,6 +208,34 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         on WhatsApp at <a href="https://wa.me/919599692405">+91 95996 92405</a>.
       </p>
       <p>Initial pilot: Pune and Pimpri-Chinchwad.</p>
+      <p class="field-hint">STROT is currently a community-based educational resource-sharing initiative.</p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .lead-line { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-green-ink); }
+  .card-grid { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .card-grid--3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .card-grid--3 { grid-template-columns: 1fr; } }
+  .evidence-note { margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+  .contribution-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    list-style: none;
+    padding: 0;
+    gap: var(--space-2) var(--space-4);
+    max-width: none;
+  }
+  .contribution-list li {
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 700px) { .contribution-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .contribution-list { grid-template-columns: 1fr; } }
+</style>

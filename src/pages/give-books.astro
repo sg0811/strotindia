@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqItem from "../components/FaqItem.astro";
+import FormComingSoon from "../components/FormComingSoon.astro";
 ---
 
 <BaseLayout
@@ -11,16 +13,76 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <p class="eyebrow">Give Books</p>
       <h1>Don't just donate your books. Help them reach someone who needs them.</h1>
       <p>
-        Months or years of preparation leave behind more than memories — textbooks filled
-        with notes, reference books that explained difficult concepts, question banks that
-        helped with practice, coaching modules that structured preparation. When your journey
-        with them is complete, these resources may still have another journey left.
+        Months or years of preparation leave behind more than memories. There are textbooks
+        filled with notes, reference books that explained difficult concepts, question banks
+        that helped with practice and coaching modules that structured preparation. When your
+        journey with them is complete, these resources may still have another journey left.
       </p>
-      <p class="field-hint">
-        Phase 1 shell — narrative section and the native Offer Books form (§9) are built in
-        Phases 2–3.
+      <p>
+        Somewhere, another student may be preparing for the same examination. They may be
+        looking for exactly what is sitting unused on your shelf. STROT wants to create that
+        connection.
       </p>
-      <a href="/" class="btn btn-tertiary">Back to Home</a>
+      <h2>How offering works</h2>
+      <p>
+        STROT may not immediately collect every offered resource. We first record
+        availability, verify basic relevance, categorise the material, search for a suitable
+        requirement, and coordinate handover after a match. This is what keeps STROT from
+        becoming an indiscriminate storage warehouse — and what makes the match, when it
+        happens, actually useful.
+      </p>
+      <p class="closing-line">Don't just clear a shelf. Open a possibility.</p>
+      <a href="#offer-form" class="btn btn-primary">Offer Your Books</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FormComingSoon
+        id="offer-form"
+        formName="Offer Books form"
+        bridgeText="email us your city, what you'd like to offer, and roughly how much, at"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Questions from givers</p>
+      <h2>A few things people usually ask</h2>
+      <div class="faq-list">
+        <FaqItem question="Will STROT pick up books from my home?">
+          <p>We can't promise universal pickup — it depends on your location, whether a match
+          is found, and volunteer capacity at the time. We'll always tell you what's possible
+          once we know more.</p>
+        </FaqItem>
+        <FaqItem question="Can I offer used or marked books?">
+          <p>Yes, if they remain complete and genuinely usable. A book with notes in the
+          margins is often still valuable to the next learner.</p>
+        </FaqItem>
+        <FaqItem question="Can I give coaching material?">
+          <p>Yes — original physical material that you're entitled to transfer can be
+          considered. See the Resource Guidelines for the full boundary on this.</p>
+        </FaqItem>
+        <FaqItem question="Will STROT take every book immediately?">
+          <p>Not necessarily. We may first record availability and try to find a relevant
+          match before arranging collection.</p>
+        </FaqItem>
+        <FaqItem question="Will I know whether my resource was matched?">
+          <p>We aim to keep you updated on your offer's status as it moves through review,
+          matching and handover.</p>
+        </FaqItem>
+      </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .closing-line {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--color-green-ink);
+  }
+  .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--color-line); }
+</style>

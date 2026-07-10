@@ -1,0 +1,39 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  date: string;
+}
+const { title, description, date } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="section post">
+    <div class="container prose post__header">
+      <p class="eyebrow"><a href="/resources">Resources</a> · {date}</p>
+      <h1>{title}</h1>
+      <p class="post__lede">{description}</p>
+      <p class="post__byline">By Team STROT</p>
+    </div>
+    <div class="container prose post__body">
+      <slot />
+    </div>
+    <div class="container prose post__footer">
+      <p class="field-hint">
+        Want to read the evidence behind this? Visit our
+        <a href="/about#evidence">Evidence &amp; Sources</a> page.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post__header { max-width: 46rem; }
+  .post__lede { font-size: var(--text-md); color: var(--color-ink-soft); }
+  .post__byline { font-size: var(--text-sm); color: var(--color-ink-faint); }
+  .post__body :global(h2) { margin-top: var(--space-7); }
+  .post__body :global(.eyebrow) { margin-top: var(--space-2); }
+  .post__footer { border-top: 1px solid var(--color-line); padding-top: var(--space-5); margin-top: var(--space-6); }
+</style>

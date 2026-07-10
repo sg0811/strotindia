@@ -1,0 +1,161 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import ProcessFlow from "../../components/ProcessFlow.astro";
+import StatCard from "../../components/StatCard.astro";
+import Callout from "../../components/Callout.astro";
+import Icon from "../../components/Icon.astro";
+
+const genericSteps = [
+  { label: "Collect", icon: "box" as const },
+  { label: "Store", icon: "box" as const },
+  { label: "Sort", icon: "search" as const },
+  { label: "Search for recipients", icon: "search" as const },
+  { label: "Distribute", icon: "users" as const },
+];
+const strotSteps = [
+  { label: "Understand Need", icon: "users" as const },
+  { label: "Identify Resource", icon: "book" as const },
+  { label: "Match", icon: "target" as const },
+  { label: "Connect", icon: "handshake" as const },
+  { label: "Confirm Handover", icon: "check" as const },
+];
+const whyMattersItems = [
+  "A Class 11 student preparing for MHT-CET needs different material from a JEE Advanced aspirant.",
+  "A learner may need a question bank, not a textbook.",
+  "The right edition, level and examination type make a big difference.",
+  "Timely access can shape confidence and performance.",
+  "STROT's aim is not to collect the highest number of books, but to create the highest number of useful matches.",
+];
+const beliefs = [
+  "Need before collection.",
+  "Matching before accumulation.",
+  "Reuse before recycling, where educationally useful.",
+  "Dignity and privacy for every learner.",
+  "Minimal data. Maximum trust.",
+  "Community participation builds better outcomes.",
+];
+---
+
+<PostLayout
+  title="Why Collecting Books Is Not Enough"
+  description="The real challenge is helping the right educational resource reach the right learner, at the right time."
+  date="20 May 2025"
+>
+  <h2>The Observation</h2>
+  <p>Every academic year, thousands of useful books, reference materials, coaching modules, question banks and test papers complete their immediate purpose for one student.</p>
+  <p>At almost the same time, another student is beginning the same journey — looking for exactly that Physics reference book, Mathematics practice material or JEE preparation module.</p>
+  <p class="lead-line">The gap is not always a shortage of resources.<br />The gap is connection and matching.</p>
+
+  <h2>Collecting vs. Matching</h2>
+  <div class="flow-layout">
+    <div class="flow-layout__flows">
+      <ProcessFlow caption="Typical collection model" steps={genericSteps} variant="generic" />
+      <ProcessFlow caption="STROT model" steps={strotSteps} variant="strot" />
+    </div>
+    <aside class="card why-matters">
+      <h3>Why Matching Matters</h3>
+      <ul class="check-list">
+        {whyMattersItems.map((item) => (
+          <li><Icon name="check" size={16} /> <span>{item}</span></li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+
+  <h2>The Real Journey of a Book</h2>
+  <p>A book has two kinds of value: its value as paper and its value as knowledge. Recycling preserves the first. Reuse can preserve both.</p>
+  <div class="callout-wrap">
+    <Callout icon="book">Before a book becomes paper again, let it become someone's opportunity.</Callout>
+  </div>
+
+  <h2>What the Evidence Tells Us</h2>
+  <div class="card-grid card-grid--4">
+    <StatCard
+      icon="target"
+      title="Education costs are significant"
+      sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
+      sourceLabel="NSS 2025 survey, via TOI"
+    >
+      Government survey data (2025) indicates average textbook and stationery expenditure of
+      about ₹2,002 per student. Private coaching participation is close to one in three
+      students, with average higher-secondary coaching spend about ₹6,384 per student.
+    </StatCard>
+    <StatCard
+      icon="users"
+      title="Collection drives can create impact"
+      sourceHref="https://timesofindia.indiatimes.com/city/ahmedabad/vidyapith-library-drive-collects-4000-books/articleshow/130738844.cms"
+      sourceLabel="Gujarat Vidyapith, Koderma Campaign"
+    >
+      A Gujarat Vidyapith drive collected 4,000+ books from just over 50 donors. A Koderma
+      campaign reported 3,500+ books and nearly 11,000 clothing items in one month.
+    </StatCard>
+    <StatCard
+      icon="recycle"
+      title="Recycling ecosystem is real and important"
+      sourceHref="https://wastepickersinternational.org/document/organising-and-integrating-the-informal-recycling-sector-in-the-solid-waste-management-sector-india/"
+      sourceLabel="Waste Pickers International"
+    >
+      India's informal waste-recycling economy involves an estimated 4 million people. A
+      Chennai study found nearly 2,000 kabadiwalas sourcing more than 24% of the city's
+      recyclable material, including paper.
+    </StatCard>
+    <StatCard
+      icon="book"
+      title="The gap is in matching, not intent"
+      sourceHref="/about#evidence"
+      sourceLabel="STROT — full Evidence & Sources"
+    >
+      Several organisations already run book banks and redistribution programmes. The
+      challenge is matching the right book, for the right class, subject and examination,
+      with the student who needs it — at the time they need it.
+    </StatCard>
+  </div>
+
+  <h2>What STROT Believes</h2>
+  <ul class="check-list check-list--wide">
+    {beliefs.map((item) => (
+      <li><Icon name="check" size={16} /> <span>{item}</span></li>
+    ))}
+  </ul>
+
+  <div class="final-banner">
+    <h2>Your Journey May Be Complete. Its Journey May Not Be.</h2>
+    <p>Pass knowledge forward. Help a learner move closer to their goals.</p>
+    <div class="final-banner__actions">
+      <a href="/give-books" class="btn btn-primary">Offer Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request Books</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .lead-line { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-green-ink); }
+
+  .flow-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: var(--space-6); align-items: start; margin: var(--space-5) 0 var(--space-6); }
+  .flow-layout__flows { min-width: 0; }
+  .why-matters { background: var(--color-green-soft); border-color: var(--color-line-strong); }
+  .why-matters h3 { margin-bottom: var(--space-3); }
+  @media (max-width: 820px) { .flow-layout { grid-template-columns: 1fr; } }
+
+  .check-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+  .check-list li { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .check-list li :global(svg) { color: var(--color-green); flex: none; margin-top: 2px; }
+  .check-list--wide { columns: 2; column-gap: var(--space-6); }
+  @media (max-width: 560px) { .check-list--wide { columns: 1; } }
+
+  .callout-wrap { margin: var(--space-6) 0; }
+
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .card-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--4 { grid-template-columns: 1fr; } }
+
+  .final-banner {
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
+    margin-top: var(--space-7);
+  }
+  .final-banner h2 { margin-bottom: var(--space-2); }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

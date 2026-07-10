@@ -1,11 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import IconTile from "../components/IconTile.astro";
+import StatCard from "../components/StatCard.astro";
+import ProcessFlow from "../components/ProcessFlow.astro";
+import NumberedStep from "../components/NumberedStep.astro";
+import PathwayCard from "../components/PathwayCard.astro";
+import Callout from "../components/Callout.astro";
+
+const genericSteps = [
+  { label: "Collect", icon: "box" as const },
+  { label: "Store", icon: "box" as const },
+  { label: "Sort", icon: "search" as const },
+  { label: "Search for recipients", icon: "search" as const },
+  { label: "Distribute", icon: "users" as const },
+];
+const strotSteps = [
+  { label: "Understand Need", icon: "users" as const },
+  { label: "Identify Resource", icon: "book" as const },
+  { label: "Match", icon: "target" as const },
+  { label: "Connect", icon: "handshake" as const },
+  { label: "Confirm Handover", icon: "check" as const },
+];
 ---
 
 <BaseLayout
   title="Home"
   description="STROT connects useful academic books and learning resources with students who need them — through thoughtful matching, not indiscriminate collection."
 >
+  <!-- B: Hero -->
   <section class="section hero">
     <div class="container hero__inner">
       <p class="eyebrow">STROT · From Sources to Resources</p>
@@ -22,17 +44,241 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 
-  <section id="how-it-works" class="section">
+  <!-- C: The Problem -->
+  <section class="section">
     <div class="container prose">
-      <p class="eyebrow">Coming in Phase 2</p>
-      <h2>The Problem · Why This Matters · The STROT Difference · How STROT Works</h2>
+      <p class="eyebrow">The Problem</p>
+      <h2>Useful resources exist. Genuine needs exist. Often, they simply do not meet.</h2>
       <p>
-        This shell page confirms the header, footer, navigation and design tokens are wired up.
-        The remaining homepage sections (§7 C–M of the brief — the connection-gap framing,
-        evidence cards, the generic-vs-STROT flow comparison, the four-step process, the three
-        pathway cards, what we accept, a book's second journey, the school appeal, volunteering,
-        and impact &amp; transparency) land in Phase 2 with their full copy.
+        Every year students complete classes and entrance examinations, leaving behind
+        valuable books and preparation material. At the same time, another group of students
+        begins the same journey.
       </p>
+      <p>
+        The gap is not always a complete absence of resources. It can also be a lack of
+        visibility, a lack of connection, a lack of categorisation, a lack of matching.
+      </p>
+      <p>
+        A Physics reference book sitting unused in one home cannot help the learner looking
+        for it unless there is a way for the two to connect.
+      </p>
+      <p><strong>That is the gap STROT wants to address.</strong></p>
+    </div>
+  </section>
+
+  <!-- D: Why This Matters -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Why This Matters</p>
+      <h2 class="prose">The scale is real on both sides of the gap.</h2>
+      <div class="card-grid card-grid--4">
+        <StatCard
+          icon="target"
+          title="Education costs are significant"
+          sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
+          sourceLabel="NSS 2025 survey, via Times of India"
+        >
+          A 2025 government survey of 52,085 households found average textbook &amp;
+          stationery spend of ~₹2,002 per student, with private coaching costing ~₹6,384 per
+          student at the higher-secondary level.
+        </StatCard>
+        <StatCard
+          icon="box"
+          title="Books &amp; stationery are a real burden"
+          sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
+          sourceLabel="NSS 2025 survey analysis"
+        >
+          For government-school families, books and stationery are estimated at around 40% of
+          total school expenditure.
+        </StatCard>
+        <StatCard
+          icon="users"
+          title="Collection drives reach real scale"
+          sourceHref="https://timesofindia.indiatimes.com/city/ahmedabad/vidyapith-library-drive-collects-4000-books/articleshow/130738844.cms"
+          sourceLabel="Gujarat Vidyapith drive, TOI"
+        >
+          A recent Gujarat Vidyapith drive collected 4,000+ books from just over 50 donors —
+          useful material exists in real volume, close by.
+        </StatCard>
+        <StatCard
+          icon="recycle"
+          title="Reuse and recycling can work together"
+          sourceHref="https://wastepickersinternational.org/document/organising-and-integrating-the-informal-recycling-sector-in-the-solid-waste-management-sector-india/"
+          sourceLabel="Waste Pickers International"
+        >
+          India's informal recycling economy supports an estimated 4 million people. STROT
+          asks a narrower question: before a book enters that stream, could it help one more
+          learner?
+        </StatCard>
+      </div>
+      <p class="prose evidence-link">
+        <a href="/about#evidence">Read the evidence and sources →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- E: The STROT Difference -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">The STROT Difference</p>
+      <h2 class="prose">Not just collection. Thoughtful matching.</h2>
+      <div class="flows">
+        <ProcessFlow caption="Typical collection model" steps={genericSteps} variant="generic" />
+        <ProcessFlow caption="STROT model" steps={strotSteps} variant="strot" />
+      </div>
+      <p class="prose">
+        Our aim is not to collect the highest number of books. It is to create the highest
+        number of useful matches.
+      </p>
+    </div>
+  </section>
+
+  <!-- F: How STROT Works -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <p class="eyebrow">How STROT Works</p>
+      <h2 class="prose">The right resource. The right learner. The right time.</h2>
+      <div class="card-grid card-grid--4">
+        <NumberedStep number={1} title="Tell Us What You Have">
+          Students and families share details of useful books and learning material they are
+          ready to pass forward.
+        </NumberedStep>
+        <NumberedStep number={2} title="Tell Us What You Need">
+          Students, schools and teachers submit specific resource requirements.
+        </NumberedStep>
+        <NumberedStep number={3} title="We Try to Find the Right Match">
+          Matching considers class, stream, subject, examination, type of material, location,
+          condition and relevance.
+        </NumberedStep>
+        <NumberedStep number={4} title="The Resource Moves Forward">
+          STROT helps coordinate a suitable handover and records whether the match was
+          completed.
+        </NumberedStep>
+      </div>
+      <p class="prose field-hint">
+        Offering or requesting a resource does not guarantee an immediate match. Availability
+        depends on the resources currently available and their suitability.
+      </p>
+    </div>
+  </section>
+
+  <!-- G: Three User Pathways -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Get Involved</p>
+      <h2 class="prose">Three ways to take part.</h2>
+      <div class="card-grid card-grid--3">
+        <PathwayCard icon="box" title="Give Books" ctaLabel="Offer Books" ctaHref="/give-books">
+          Pass forward books and preparation material that can still help another learner.
+        </PathwayCard>
+        <PathwayCard icon="search" title="Request Books" ctaLabel="Request Books" ctaHref="/request-books" tone="orange">
+          Tell us the class, subject, examination and type of material that would genuinely
+          help.
+        </PathwayCard>
+        <PathwayCard icon="cap" title="Schools &amp; Teachers" ctaLabel="Partner with STROT" ctaHref="/schools">
+          Help identify genuine student requirements and support meaningful resource matches.
+        </PathwayCard>
+      </div>
+    </div>
+  </section>
+
+  <!-- H: What We Accept -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What We Accept</p>
+      <h2 class="prose">Five categories, one standard: usable, relevant, lawfully yours to give.</h2>
+      <div class="card-grid card-grid--5">
+        <IconTile icon="book" title="School Books">Classes 9–12 curriculum and NCERT material.</IconTile>
+        <IconTile icon="bulb" title="Reference Books">Physics, Chemistry, Mathematics, Biology and relevant academic reference material.</IconTile>
+        <IconTile icon="target" title="Entrance Preparation">JEE Main, JEE Advanced, MHT-CET, NEET, BITSAT and similar preparation resources.</IconTile>
+        <IconTile icon="cap" title="Coaching Material">Original, lawfully owned physical coaching modules that the owner is entitled to transfer.</IconTile>
+        <IconTile icon="check" title="Practice Material">Question banks, practice books, mock tests and useful test-preparation material.</IconTile>
+      </div>
+      <p class="prose field-hint">
+        Resources should be usable, reasonably current, sufficiently complete, educationally
+        relevant and lawfully transferable. STROT does not digitise copyrighted books,
+        reproduce copyrighted material, or distribute unauthorised copies.
+      </p>
+    </div>
+  </section>
+
+  <!-- I: A Book's Second Journey -->
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">A Book's Second Journey</p>
+      <h2>A book can complete more than one learning journey.</h2>
+      <p>
+        After serving one student, a book may still have substantial educational value.
+        Before useful books are forgotten, discarded or recycled, STROT creates an
+        opportunity for them to help another learner.
+      </p>
+    </div>
+    <div class="container">
+      <Callout icon="bulb">A book has value as paper. It has greater value while it can still help someone learn.</Callout>
+    </div>
+  </section>
+
+  <!-- J: School and Teacher Appeal -->
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Schools &amp; Teachers</p>
+      <h2>You understand the learner. Help us understand the need.</h2>
+      <p>
+        Schools and teachers are not being asked merely to distribute a QR code. They are
+        invited to become requirement-identification partners. Teachers often understand
+        student motivation, academic context, examination goals, subject-specific needs, and
+        whether a particular resource would genuinely help.
+      </p>
+      <p>Schools can nominate a coordinator, identify specific requirements, help students submit requests, provide lightweight validation, support handover coordination, and provide simple feedback.</p>
+      <div class="hero__actions">
+        <a href="/schools" class="btn btn-primary">Partner with STROT</a>
+        <a href="/schools" class="btn btn-tertiary">Request Resources for Students</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- K: Volunteer -->
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Volunteer</p>
+      <h2>Help useful resources move forward.</h2>
+      <p>
+        School outreach, donor outreach, housing society outreach, coaching alumni outreach,
+        resource verification, matching coordination, collection-day support, local
+        transportation, data management, communications, design, technology — there's a way
+        to help that fits your time.
+      </p>
+      <a href="/about#join-hands" class="btn btn-primary">Join Hands with STROT</a>
+    </div>
+  </section>
+
+  <!-- L: Impact and Transparency -->
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Impact &amp; Transparency</p>
+      <h2>We are beginning with a focused Pune and Pimpri-Chinchwad pilot.</h2>
+      <p>
+        STROT intends to transparently track resources offered, valid student requests,
+        resources matched, successful handovers, participating schools and teachers, match
+        rate, and time from request to completed handover — as real activity happens, not as
+        invented numbers before it does.
+      </p>
+      <p>
+        <strong>For STROT, success is not measured only by how many books are collected. It
+        is measured by how many useful resources reach learners who can use them.</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- M: Final CTA -->
+  <section class="section final-cta">
+    <div class="container prose final-cta__inner">
+      <h2>Your journey with a resource may be complete. Its journey may not be.</h2>
+      <div class="hero__actions final-cta__actions">
+        <a href="/give-books" class="btn btn-primary">Offer Books</a>
+        <a href="/request-books" class="btn btn-secondary">Request Books</a>
+        <a href="/schools" class="btn btn-tertiary">Partner with STROT</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -43,4 +289,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .hero h1 { font-size: var(--text-3xl); margin-bottom: var(--space-5); }
   .hero__lede { font-size: var(--text-md); color: var(--color-ink-soft); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+  .card-grid { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .card-grid--5 { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 960px) {
+    .card-grid--4, .card-grid--5 { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .card-grid--3, .card-grid--4, .card-grid--5 { grid-template-columns: 1fr; }
+  }
+
+  .evidence-link { margin-top: var(--space-5); }
+  .evidence-link a { font-weight: 600; text-decoration: none; }
+  .evidence-link a:hover { text-decoration: underline; }
+
+  .flows { margin: var(--space-6) 0; }
+
+  .final-cta { background: var(--color-bg-alt); text-align: center; }
+  .final-cta__inner { max-width: 40rem; margin: 0 auto; }
+  .final-cta__actions { justify-content: center; }
 </style>

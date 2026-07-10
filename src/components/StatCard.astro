@@ -1,0 +1,43 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: Parameters<typeof Icon>[0]["name"];
+  title: string;
+  sourceHref: string;
+  sourceLabel: string;
+}
+const { icon, title, sourceHref, sourceLabel } = Astro.props;
+---
+
+<div class="stat-card">
+  <span class="stat-card__icon"><Icon name={icon} size={20} /></span>
+  <h3 class="stat-card__title">{title}</h3>
+  <p class="stat-card__body"><slot /></p>
+  <a href={sourceHref} target="_blank" rel="noopener" class="stat-card__source">Source: {sourceLabel}</a>
+</div>
+
+<style>
+  .stat-card {
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+    height: 100%;
+  }
+  .stat-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--color-green-soft);
+    color: var(--color-green-ink);
+    margin-bottom: var(--space-3);
+  }
+  .stat-card__title { font-size: var(--text-base); margin-bottom: var(--space-2); }
+  .stat-card__body { font-size: var(--text-sm); color: var(--color-ink-soft); margin-bottom: var(--space-3); }
+  .stat-card__source { font-size: var(--text-xs); color: var(--color-green); text-decoration: none; }
+  .stat-card__source:hover { text-decoration: underline; }
+</style>

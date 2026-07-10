@@ -26,8 +26,8 @@ const navLinks = [
     </nav>
 
     <div class="header-actions">
-      <a href="/request-books" class="btn btn-tertiary btn-sm header-actions__request">Request Books</a>
       <a href="/give-books" class="btn btn-primary btn-sm">Give Books</a>
+      <a href="/request-books" class="btn btn-secondary btn-sm">Request Books</a>
       <button
         type="button"
         class="menu-toggle"
@@ -48,8 +48,8 @@ const navLinks = [
       ))}
     </ul>
     <div class="mobile-nav__actions">
-      <a href="/request-books" class="btn btn-tertiary">Request Books</a>
       <a href="/give-books" class="btn btn-primary">Give Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request Books</a>
     </div>
   </div>
 </header>
@@ -117,7 +117,6 @@ const navLinks = [
     align-items: center;
     gap: var(--space-3);
   }
-  .header-actions__request { display: none; }
 
   .menu-toggle {
     display: none;
@@ -165,14 +164,10 @@ const navLinks = [
   @media (max-width: 880px) {
     .primary-nav { display: none; }
     .menu-toggle { display: block; }
-    .header-actions .btn-primary { display: inline-flex; }
     .mobile-nav:not([hidden]) { display: block; }
   }
-  @media (min-width: 640px) and (max-width: 880px) {
-    .header-actions__request { display: inline-flex; }
-  }
-  @media (max-width: 639px) {
-    .header-actions__request { display: none; }
+  @media (max-width: 559px) {
+    .header-actions .btn { display: none; }
   }
 </style>
 

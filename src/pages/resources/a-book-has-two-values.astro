@@ -1,0 +1,86 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import IconTile from "../../components/IconTile.astro";
+import ProcessFlow from "../../components/ProcessFlow.astro";
+import Callout from "../../components/Callout.astro";
+
+const journeySteps = [
+  { label: "Resource Exists", icon: "book" as const },
+  { label: "Helps a Learner", icon: "user" as const },
+  { label: "Recycle Responsibly", icon: "recycle" as const },
+];
+---
+
+<PostLayout
+  title="A Book Has Two Values: Paper and Knowledge"
+  description="Recycling preserves the first. Reuse can preserve both."
+  date="27 May 2025"
+>
+  <h2>The Dual Value of a Book</h2>
+  <p>Every book we hold is more than paper and ink.</p>
+  <p>It carries ideas, explanations, examples, practice and hours of learning.</p>
+  <p>When a book has completed one student's journey, it may still have the power to shape another. A book has two kinds of value:</p>
+
+  <div class="card-grid card-grid--2">
+    <IconTile icon="leaf" title="Value as Paper">The material value that exists even when the book is no longer used for learning.</IconTile>
+    <IconTile icon="bulb" title="Value as Knowledge" tone="orange">The educational value it holds while it can still teach, explain and build understanding.</IconTile>
+  </div>
+  <p class="field-hint">Recycling ensures that paper returns to the system. Reuse allows knowledge to continue its journey.</p>
+
+  <div class="callout-wrap">
+    <Callout icon="book">Before a book becomes paper again, let it become someone's opportunity.</Callout>
+  </div>
+
+  <h2>Why Reuse Matters</h2>
+  <div class="card-grid card-grid--5">
+    <IconTile icon="target" title="It reduces cost">Good books and coaching material can be expensive. Reuse makes them accessible.</IconTile>
+    <IconTile icon="clock" title="It supports learning continuity">The right resource at the right time can build confidence and consistency.</IconTile>
+    <IconTile icon="recycle" title="It reduces waste">Books that can still teach shouldn't be discarded when another learner needs them.</IconTile>
+    <IconTile icon="users" title="It builds a culture of sharing">Passing resources forward strengthens community and responsibility.</IconTile>
+    <IconTile icon="cap" title="It respects effort">The time, money and dedication spent on these resources can create continued value.</IconTile>
+  </div>
+
+  <h2>Reuse and Recycling: Partners, Not Opposites</h2>
+  <p>Recycling plays a vital role in protecting the environment and supporting livelihoods. STROT does not stand against recycling. Instead, STROT asks a simple question:</p>
+  <p class="lead-line">Can this book help one more learner before it enters the recycling stream?</p>
+  <p>If the answer is yes, reuse becomes the first choice. If not, recycling remains the right next step.</p>
+  <ProcessFlow caption="The real journey of a book" steps={journeySteps} variant="strot" />
+
+  <h2>How You Can Help</h2>
+  <div class="card-grid card-grid--4">
+    <IconTile icon="box" title="If you have books"><a href="/give-books">Pass them forward</a> through STROT. Your books may be exactly what another learner needs.</IconTile>
+    <IconTile icon="search" title="If you are a teacher or school"><a href="/schools">Help identify</a> genuine requirements. You know your students best.</IconTile>
+    <IconTile icon="user" title="If you are a student"><a href="/request-books">Be specific</a> about what you need. The right request creates the right match.</IconTile>
+    <IconTile icon="heart" title="If you are a volunteer"><a href="/about#join-hands">Help resources move</a> from where they are to where they can create impact.</IconTile>
+  </div>
+
+  <div class="final-banner">
+    <h2>A book can complete more than one learning journey.</h2>
+    <p>Let's keep knowledge in circulation for as long as it can.</p>
+    <div class="final-banner__actions">
+      <a href="/give-books" class="btn btn-primary">Offer Your Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request a Resource</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .card-grid--5 { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 900px) { .card-grid--4, .card-grid--5 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--2, .card-grid--4, .card-grid--5 { grid-template-columns: 1fr; } }
+
+  .callout-wrap { margin: var(--space-6) 0; }
+  .lead-line { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-green-ink); }
+
+  .final-banner {
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-lg);
+    padding: var(--space-7);
+    margin-top: var(--space-7);
+  }
+  .final-banner h2 { margin-bottom: var(--space-2); }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

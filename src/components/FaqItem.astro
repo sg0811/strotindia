@@ -1,0 +1,40 @@
+---
+interface Props {
+  question: string;
+}
+const { question } = Astro.props;
+---
+
+<details class="faq-item">
+  <summary>{question}</summary>
+  <div class="faq-item__answer"><slot /></div>
+</details>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--color-line);
+    padding: var(--space-4) 0;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "+";
+    color: var(--color-green);
+    font-family: var(--font-mono);
+    flex: none;
+  }
+  .faq-item[open] summary::after { content: "\2212"; }
+  .faq-item__answer {
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    margin-top: var(--space-3);
+  }
+  .faq-item__answer :global(p:last-child) { margin-bottom: 0; }
+</style>

@@ -1,0 +1,66 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = [
+  {
+    slug: "why-collecting-books-is-not-enough",
+    title: "Why Collecting Books Is Not Enough",
+    description: "The real challenge is helping the right educational resource reach the right learner, at the right time.",
+    date: "20 May 2025",
+  },
+  {
+    slug: "a-book-has-two-values",
+    title: "A Book Has Two Values: Paper and Knowledge",
+    description: "Recycling preserves the first. Reuse can preserve both.",
+    date: "27 May 2025",
+  },
+];
+---
+
+<BaseLayout
+  title="Resources"
+  description="Notes on why STROT matches resources rather than just collecting them."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Resources</p>
+      <h1>Notes on matching, reuse and evidence</h1>
+      <p>Short pieces on why STROT works the way it does.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="post-list">
+        {posts.map((post) => (
+          <a href={`/resources/${post.slug}`} class="post-card">
+            <p class="post-card__date">{post.date}</p>
+            <h2 class="post-card__title">{post.title}</h2>
+            <p class="post-card__desc">{post.description}</p>
+            <span class="post-card__link">Read more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  @media (max-width: 700px) { .post-list { grid-template-columns: 1fr; } }
+  .post-card {
+    display: block;
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease;
+  }
+  .post-card:hover { border-color: var(--color-green); }
+  .post-card__date { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-ink-faint); margin-bottom: var(--space-2); }
+  .post-card__title { margin-bottom: var(--space-2); }
+  .post-card__desc { color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .post-card__link { color: var(--color-green); font-weight: 600; font-size: var(--text-sm); }
+</style>

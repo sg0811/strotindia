@@ -1,0 +1,36 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: Parameters<typeof Icon>[0]["name"];
+  title: string;
+  tone?: "green" | "orange";
+}
+const { icon, title, tone = "green" } = Astro.props;
+---
+
+<div class="icon-tile">
+  <span class:list={["icon-tile__badge", tone === "orange" && "icon-tile__badge--orange"]}>
+    <Icon name={icon} />
+  </span>
+  <h3 class="icon-tile__title">{title}</h3>
+  <p class="icon-tile__body"><slot /></p>
+</div>
+
+<style>
+  .icon-tile { text-align: left; }
+  .icon-tile__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-green-soft);
+    color: var(--color-green-ink);
+    margin-bottom: var(--space-3);
+  }
+  .icon-tile__badge--orange { background: var(--color-orange-soft); color: var(--color-orange-ink); }
+  .icon-tile__title { font-size: var(--text-md); margin-bottom: var(--space-2); }
+  .icon-tile__body { color: var(--color-ink-soft); font-size: var(--text-sm); margin: 0; }
+</style>
