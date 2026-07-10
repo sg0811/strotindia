@@ -20,5 +20,6 @@ const { id, formName, bridgeText } = Astro.props;
 <style>
   .form-pending { background: var(--color-bg-alt); border-style: dashed; scroll-margin-top: 5rem; }
   .form-pending h2 { margin-bottom: var(--space-3); }
-  .form-pending p { margin-bottom: 0; max-width: 60ch; }
+  .form-pending p { margin-bottom: 0; max-width: 60ch; overflow-wrap: break-word; }
+  .form-pending a { white-space: nowrap; }
 </style>
