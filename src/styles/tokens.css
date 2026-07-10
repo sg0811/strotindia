@@ -1,0 +1,110 @@
+/*
+  STROT design tokens.
+  Colors are drawn from the supplied logo (green giving hand / orange receiving
+  hand) rather than an invented accent — see the architecture doc, section I.
+  Exact hex values are eyeballed from the PNG and should be reconciled against
+  the source file once available.
+*/
+
+:root {
+  /* ---- color: light (default) ---- */
+  --color-bg: #F5F5F1;
+  --color-bg-raised: #FFFFFF;
+  --color-bg-alt: #EAEEE7;
+  --color-ink: #1B2624;
+  --color-ink-soft: #4E5F59;
+  --color-ink-faint: #7C8B84;
+  --color-line: #D7DCD1;
+  --color-line-strong: #BFC7B9;
+
+  --color-green: #1E6B45;      /* primary — giving hand / wordmark */
+  --color-green-ink: #123B27;
+  --color-green-soft: #DEEBE2;
+  --color-orange: #D9791F;     /* secondary accent — receiving hand, used sparingly */
+  --color-orange-ink: #7A4110;
+  --color-orange-soft: #F6E5D2;
+
+  --color-focus: #1E6B45;
+
+  /* ---- type ---- */
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.85rem;
+  --text-2xl: 2.4rem;
+  --text-3xl: 3rem;
+
+  /* ---- space (4px scale) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --content-max: 74rem;
+  --prose-max: 42rem;
+
+  --shadow-sm: 0 1px 2px rgba(27, 38, 36, 0.06);
+  --shadow-md: 0 4px 16px rgba(27, 38, 36, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #10201C;
+  --color-bg-raised: #16281F;
+  --color-bg-alt: #18302A;
+  --color-ink: #E7EFEB;
+  --color-ink-soft: #AFC2BB;
+  --color-ink-faint: #7E948C;
+  --color-line: #25423B;
+  --color-line-strong: #345850;
+
+  --color-green: #52BF8A;
+  --color-green-ink: #C4F0DA;
+  --color-green-soft: #17332A;
+  --color-orange: #E5A25A;
+  --color-orange-ink: #F6D9B6;
+  --color-orange-soft: #32250F;
+
+  --color-focus: #52BF8A;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #10201C;
+    --color-bg-raised: #16281F;
+    --color-bg-alt: #18302A;
+    --color-ink: #E7EFEB;
+    --color-ink-soft: #AFC2BB;
+    --color-ink-faint: #7E948C;
+    --color-line: #25423B;
+    --color-line-strong: #345850;
+
+    --color-green: #52BF8A;
+    --color-green-ink: #C4F0DA;
+    --color-green-soft: #17332A;
+    --color-orange: #E5A25A;
+    --color-orange-ink: #F6D9B6;
+    --color-orange-soft: #32250F;
+
+    --color-focus: #52BF8A;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}

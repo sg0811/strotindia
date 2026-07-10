@@ -1,0 +1,187 @@
+---
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/give-books", label: "Give Books" },
+  { href: "/request-books", label: "Request Books" },
+  { href: "/schools", label: "For Schools" },
+  { href: "/about", label: "About" },
+  { href: "/about#contact", label: "Contact" },
+];
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="wordmark" aria-label="STROT home">
+      <span class="wordmark__mark">STROT</span>
+      <span class="wordmark__tagline">From Sources to Resources</span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {navLinks.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/request-books" class="btn btn-tertiary btn-sm header-actions__request">Request Books</a>
+      <a href="/give-books" class="btn btn-primary btn-sm">Give Books</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="visually-hidden">Menu</span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <ul>
+      {navLinks.map((link) => (
+        <li><a href={link.href}>{link.label}</a></li>
+      ))}
+    </ul>
+    <div class="mobile-nav__actions">
+      <a href="/request-books" class="btn btn-tertiary">Request Books</a>
+      <a href="/give-books" class="btn btn-primary">Give Books</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg-raised);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    line-height: 1.1;
+    margin-right: auto;
+  }
+  .wordmark__mark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+    color: var(--color-green);
+    position: relative;
+  }
+  .wordmark__tagline {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    border-top: 2px solid;
+    border-image: linear-gradient(90deg, var(--color-green) 50%, var(--color-orange) 50%) 1;
+    padding-top: 2px;
+    margin-top: 2px;
+  }
+
+  .primary-nav ul {
+    display: flex;
+    gap: var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .primary-nav a {
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  .primary-nav a:hover { color: var(--color-green); }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .header-actions__request { display: none; }
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    cursor: pointer;
+    position: relative;
+  }
+  .menu-toggle__bar,
+  .menu-toggle__bar::before,
+  .menu-toggle__bar::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 2px;
+    background: var(--color-ink);
+  }
+  .menu-toggle__bar { top: 21px; }
+  .menu-toggle__bar::before { top: -7px; }
+  .menu-toggle__bar::after { top: 7px; }
+
+  .mobile-nav {
+    display: none;
+    border-top: 1px solid var(--color-line);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    background: var(--color-bg-raised);
+  }
+  .mobile-nav ul {
+    list-style: none;
+    margin: 0 0 var(--space-4);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .mobile-nav a { text-decoration: none; color: var(--color-ink); font-weight: 500; }
+  .mobile-nav__actions { display: flex; gap: var(--space-3); }
+  .mobile-nav__actions .btn { flex: 1; }
+
+  @media (max-width: 880px) {
+    .primary-nav { display: none; }
+    .menu-toggle { display: block; }
+    .header-actions .btn-primary { display: inline-flex; }
+    .mobile-nav:not([hidden]) { display: block; }
+  }
+  @media (min-width: 640px) and (max-width: 880px) {
+    .header-actions__request { display: inline-flex; }
+  }
+  @media (max-width: 639px) {
+    .header-actions__request { display: none; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("mobile-nav");
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    if (nav) nav.hidden = expanded;
+  });
+</script>

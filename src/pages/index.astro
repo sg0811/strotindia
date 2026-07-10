@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Home"
+  description="STROT connects useful academic books and learning resources with students who need them — through thoughtful matching, not indiscriminate collection."
+>
+  <section class="section hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">STROT · From Sources to Resources</p>
+      <h1>The book you no longer need may be exactly what another learner is looking for.</h1>
+      <p class="prose hero__lede">
+        STROT connects useful academic books and learning resources with students who need
+        them — through thoughtful matching, not indiscriminate collection.
+      </p>
+      <div class="hero__actions">
+        <a href="/give-books" class="btn btn-primary">Offer Books</a>
+        <a href="/request-books" class="btn btn-secondary">Request Books</a>
+        <a href="/schools" class="btn btn-tertiary">I'm a School or Teacher</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section">
+    <div class="container prose">
+      <p class="eyebrow">Coming in Phase 2</p>
+      <h2>The Problem · Why This Matters · The STROT Difference · How STROT Works</h2>
+      <p>
+        This shell page confirms the header, footer, navigation and design tokens are wired up.
+        The remaining homepage sections (§7 C–M of the brief — the connection-gap framing,
+        evidence cards, the generic-vs-STROT flow comparison, the four-step process, the three
+        pathway cards, what we accept, a book's second journey, the school appeal, volunteering,
+        and impact &amp; transparency) land in Phase 2 with their full copy.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-top: var(--space-9); padding-bottom: var(--space-9); }
+  .hero__inner { max-width: 46rem; }
+  .hero h1 { font-size: var(--text-3xl); margin-bottom: var(--space-5); }
+  .hero__lede { font-size: var(--text-md); color: var(--color-ink-soft); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+</style>
