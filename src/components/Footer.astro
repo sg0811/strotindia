@@ -1,3 +1,7 @@
+---
+import Icon from "./Icon.astro";
+---
+
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
@@ -5,6 +9,10 @@
       <p class="site-footer__tagline">From Sources to Resources</p>
       <p class="site-footer__place">Pune, Maharashtra</p>
       <p class="site-footer__pilot">Initial operating area: Pune and Pimpri-Chinchwad</p>
+      <div class="site-footer__social">
+        <a href="https://www.instagram.com/strot_india/" target="_blank" rel="noopener" aria-label="STROT on Instagram"><Icon name="instagram" size={18} /></a>
+        <a href="https://www.facebook.com/profile.php?id=61591867979110" target="_blank" rel="noopener" aria-label="STROT on Facebook"><Icon name="facebook" size={18} /></a>
+      </div>
     </div>
 
     <nav class="site-footer__col" aria-label="Contact">
@@ -76,6 +84,19 @@
     color: var(--color-ink-soft);
     margin: 0 0 var(--space-1);
   }
+  .site-footer__social { display: flex; gap: var(--space-3); margin-top: var(--space-4); }
+  .site-footer__social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-bg-raised);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink-soft);
+  }
+  .site-footer__social a:hover { color: var(--color-green); border-color: var(--color-line-strong); }
   .site-footer__col h2 {
     font-family: var(--font-mono);
     font-size: var(--text-xs);

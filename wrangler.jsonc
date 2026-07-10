@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "strotindia",
+  "compatibility_date": "2026-07-10",
+  // Pure static deploy for now — see the note in astro.config.mjs. When
+  // Phase 4 adds API routes, this will grow a "main" entry (a Worker fetch
+  // handler for /api/*, falling back to ASSETS for everything else) plus
+  // the D1/R2/Turnstile bindings from the architecture doc.
+  "assets": {
+    "directory": "./dist"
+  }
+}
