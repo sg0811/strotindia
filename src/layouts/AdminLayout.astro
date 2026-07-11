@@ -1,0 +1,132 @@
+---
+import "../styles/global.css";
+import LogoMark from "../components/LogoMark.astro";
+
+interface Props {
+  title: string;
+  activeNav?: string;
+}
+const { title, activeNav = "" } = Astro.props;
+
+const navItems = [
+  { key: "dashboard", href: "/admin/", label: "Dashboard" },
+  { key: "offers", href: "/admin/offers/", label: "Offers" },
+  { key: "requests", href: "/admin/requests/", label: "Requests" },
+  { key: "schools", href: "/admin/schools/", label: "Schools" },
+  { key: "volunteers", href: "/admin/volunteers/", label: "Volunteers" },
+  { key: "matches", href: "/admin/matches/", label: "Matches" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · STROT Admin</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body class="admin-body">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <a href="/admin/" class="admin-sidebar__brand">
+          <LogoMark size={26} />
+          <span>STROT Admin</span>
+        </a>
+        <nav>
+          <ul>
+            {navItems.map((item) => (
+              <li>
+                <a href={item.href} class:list={[activeNav === item.key && "is-active"]}>{item.label}</a>
+              </li>
+            ))}
+            <li id="admins-nav-item" hidden><a href="/admin/admins/" class:list={[activeNav === "admins" && "is-active"]}>Admins</a></li>
+          </ul>
+        </nav>
+        <div class="admin-sidebar__footer">
+          <span id="admin-who" class="admin-sidebar__who"></span>
+          <button id="admin-logout" type="button" class="admin-logout-btn">Log out</button>
+        </div>
+      </aside>
+      <main class="admin-main">
+        <slot />
+      </main>
+    </div>
+
+    <script>
+      import { requireAuth, apiFetch } from "../scripts/adminClient";
+
+      (async () => {
+        const session = await requireAuth();
+        if (!session) return;
+        const who = document.getElementById("admin-who");
+        if (who) who.textContent = `${session.name} · ${session.role === "super_admin" ? "Super Admin" : "Admin"}`;
+        if (session.role === "super_admin") {
+          document.getElementById("admins-nav-item")?.removeAttribute("hidden");
+        }
+      })();
+
+      document.getElementById("admin-logout")?.addEventListener("click", async () => {
+        await apiFetch("/api/admin/logout", { method: "POST" });
+        window.location.href = "/admin/login";
+      });
+    </script>
+
+    <style>
+      .admin-body { margin: 0; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-body); }
+      .admin-shell { display: flex; min-height: 100vh; }
+      .admin-sidebar {
+        width: 220px;
+        flex: none;
+        background: var(--color-bg-raised);
+        border-right: 1px solid var(--color-line);
+        display: flex;
+        flex-direction: column;
+        padding: var(--space-5) var(--space-4);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+      .admin-sidebar__brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        text-decoration: none;
+        color: var(--color-green-ink);
+        font-weight: 700;
+        font-family: var(--font-display);
+        margin-bottom: var(--space-6);
+        font-size: var(--text-md);
+      }
+      .admin-sidebar nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+      .admin-sidebar nav a {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        border-radius: var(--radius-sm);
+        color: var(--color-ink-soft);
+        text-decoration: none;
+        font-size: var(--text-sm);
+        font-weight: 500;
+      }
+      .admin-sidebar nav a:hover { background: var(--color-bg-alt); color: var(--color-ink); }
+      .admin-sidebar nav a.is-active { background: var(--color-green-soft); color: var(--color-green-ink); }
+      .admin-sidebar__footer { margin-top: auto; padding-top: var(--space-5); border-top: 1px solid var(--color-line); display: flex; flex-direction: column; gap: var(--space-3); }
+      .admin-sidebar__who { font-size: var(--text-xs); color: var(--color-ink-faint); }
+      .admin-logout-btn {
+        background: transparent; border: 1px solid var(--color-line-strong); border-radius: var(--radius-sm);
+        padding: 0.45rem 0.75rem; font-size: var(--text-sm); cursor: pointer; color: var(--color-ink-soft);
+      }
+      .admin-logout-btn:hover { background: var(--color-bg-alt); }
+      .admin-main { flex: 1; min-width: 0; padding: var(--space-6) var(--space-7); }
+
+      @media (max-width: 800px) {
+        .admin-shell { flex-direction: column; }
+        .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+        .admin-sidebar nav ul { flex-direction: row; flex-wrap: wrap; }
+        .admin-sidebar__footer { margin-top: 0; padding-top: 0; border-top: none; flex-direction: row; align-items: center; margin-left: auto; }
+        .admin-main { padding: var(--space-5); }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,119 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Request Detail" activeNav="requests">
+  <div class="admin-header">
+    <h1 id="request-title">Request</h1>
+    <a class="btn btn-tertiary btn-sm" href="/admin/requests/">Back to Requests</a>
+  </div>
+  <div id="detail-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate, escapeHtml } from "../../../scripts/adminClient";
+
+  const REQUEST_STATUSES = [
+    "Submitted", "Under Review", "Awaiting Verification", "Verified", "Potential Match",
+    "Matched", "Handover Scheduled", "Fulfilled", "Closed", "Unable to Match",
+  ];
+  const VERIFICATION_STATUSES = ["pending", "verified", "rejected"];
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    const container = document.getElementById("detail-content")!;
+    if (!ref) {
+      container.innerHTML = '<p class="admin-error">No reference number given.</p>';
+      return;
+    }
+
+    async function load() {
+      try {
+        const data = await apiFetch(`/api/admin/requests/${encodeURIComponent(ref!)}`);
+        const r = data.request;
+        document.getElementById("request-title")!.textContent = r.reference_number;
+
+        container.innerHTML = `
+          <div class="admin-detail-grid">
+            <div>
+              <div class="admin-card">
+                <h2>Details</h2>
+                <dl class="admin-kv">
+                  <dt>Student</dt><dd>${escapeHtml(r.student_name)}</dd>
+                  <dt>Mobile</dt><dd>${escapeHtml(r.mobile_number)}</dd>
+                  <dt>City</dt><dd>${escapeHtml(r.city)}, ${escapeHtml(r.locality)}</dd>
+                  <dt>School</dt><dd>${escapeHtml(r.school_name)}</dd>
+                  <dt>Class / Stream</dt><dd>${escapeHtml(r.current_class)}${r.stream ? ` · ${escapeHtml(r.stream)}` : ""}</dd>
+                  <dt>Preparing For</dt><dd>${data.preparingFor.join(", ") || "—"}</dd>
+                  <dt>Subjects</dt><dd>${data.subjects.join(", ") || "—"}</dd>
+                  <dt>Material Needed</dt><dd>${data.materialTypes.join(", ") || "—"}</dd>
+                  <dt>Specific Need</dt><dd>${escapeHtml(r.specific_requirement || "—")}</dd>
+                  <dt>Teacher</dt><dd>${escapeHtml(r.teacher_name || "—")} ${r.teacher_contact ? `(${escapeHtml(r.teacher_contact)})` : ""}</dd>
+                  <dt>Guardian</dt><dd>${escapeHtml(r.guardian_name || "—")} ${r.guardian_contact ? `(${escapeHtml(r.guardian_contact)})` : ""}</dd>
+                  <dt>Submitted</dt><dd>${fmtDate(r.created_at)}</dd>
+                </dl>
+              </div>
+              <div class="admin-card">
+                <h2>Status History</h2>
+                ${
+                  data.history.length === 0
+                    ? '<p class="admin-empty">No history yet.</p>'
+                    : `<dl class="admin-kv">${data.history
+                        .map((h: any) => `<dt>${fmtDate(h.changed_at)}</dt><dd>${h.old_status ?? "—"} → <strong>${h.new_status}</strong>${h.note ? ` — ${escapeHtml(h.note)}` : ""}</dd>`)
+                        .join("")}</dl>`
+                }
+              </div>
+            </div>
+            <div>
+              <div class="admin-card">
+                <h2>Update Status</h2>
+                <div class="field">
+                  <label for="status-select">Status</label>
+                  <select id="status-select">
+                    ${REQUEST_STATUSES.map((s) => `<option value="${s}" ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="verification-select">Verification</label>
+                  <select id="verification-select">
+                    ${VERIFICATION_STATUSES.map((s) => `<option value="${s}" ${s === r.verification_status ? "selected" : ""}>${s}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="status-note">Note (optional)</label>
+                  <textarea id="status-note" rows="3"></textarea>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="save-status">Save</button>
+                <p id="status-msg" class="admin-error" hidden></p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("save-status")?.addEventListener("click", async () => {
+          const status = (document.getElementById("status-select") as HTMLSelectElement).value;
+          const verificationStatus = (document.getElementById("verification-select") as HTMLSelectElement).value;
+          const note = (document.getElementById("status-note") as HTMLTextAreaElement).value;
+          const msg = document.getElementById("status-msg")!;
+          try {
+            await apiFetch(`/api/admin/requests/${encodeURIComponent(ref!)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status, verificationStatus, note: note || undefined }),
+            });
+            await load();
+          } catch (err: any) {
+            msg.textContent = err.message || "Failed to update.";
+            msg.hidden = false;
+          }
+        });
+      } catch (err: any) {
+        container.innerHTML = `<p class="admin-error">${err.message || "Failed to load request."}</p>`;
+      }
+    }
+
+    await load();
+  })();
+</script>

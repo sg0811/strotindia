@@ -1,0 +1,105 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="School Detail" activeNav="schools">
+  <div class="admin-header">
+    <h1 id="school-title">School</h1>
+    <a class="btn btn-tertiary btn-sm" href="/admin/schools/">Back to Schools</a>
+  </div>
+  <div id="detail-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate, escapeHtml } from "../../../scripts/adminClient";
+
+  const SCHOOL_STATUSES = ["Submitted", "Contacted", "Active Partner", "Inactive"];
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    const container = document.getElementById("detail-content")!;
+    if (!ref) {
+      container.innerHTML = '<p class="admin-error">No reference number given.</p>';
+      return;
+    }
+
+    async function load() {
+      try {
+        const data = await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}`);
+        const s = data.school;
+        document.getElementById("school-title")!.textContent = s.reference_number;
+
+        container.innerHTML = `
+          <div class="admin-detail-grid">
+            <div>
+              <div class="admin-card">
+                <h2>Details</h2>
+                <dl class="admin-kv">
+                  <dt>School</dt><dd>${escapeHtml(s.school_name)}</dd>
+                  <dt>City</dt><dd>${escapeHtml(s.city)}, ${escapeHtml(s.locality)}</dd>
+                  <dt>Coordinator</dt><dd>${escapeHtml(s.coordinator_name)} ${s.coordinator_role ? `(${escapeHtml(s.coordinator_role)})` : ""}</dd>
+                  <dt>Mobile</dt><dd>${escapeHtml(s.mobile_number)}</dd>
+                  <dt>Email</dt><dd>${escapeHtml(s.email || "—")}</dd>
+                  <dt>Participation</dt><dd>${data.participationTypes.join(", ") || "—"}</dd>
+                  <dt>Requirements</dt><dd>${escapeHtml(s.current_requirements_note || "—")}</dd>
+                  <dt>Note</dt><dd>${escapeHtml(s.additional_note || "—")}</dd>
+                  <dt>Submitted</dt><dd>${fmtDate(s.created_at)}</dd>
+                </dl>
+              </div>
+              <div class="admin-card">
+                <h2>Status History</h2>
+                ${
+                  data.history.length === 0
+                    ? '<p class="admin-empty">No history yet.</p>'
+                    : `<dl class="admin-kv">${data.history
+                        .map((h: any) => `<dt>${fmtDate(h.changed_at)}</dt><dd>${h.old_status ?? "—"} → <strong>${h.new_status}</strong>${h.note ? ` — ${escapeHtml(h.note)}` : ""}</dd>`)
+                        .join("")}</dl>`
+                }
+              </div>
+            </div>
+            <div>
+              <div class="admin-card">
+                <h2>Update Status</h2>
+                <div class="field">
+                  <label for="status-select">Status</label>
+                  <select id="status-select">
+                    ${SCHOOL_STATUSES.map((st) => `<option value="${st}" ${st === s.status ? "selected" : ""}>${st}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="status-note">Note (optional)</label>
+                  <textarea id="status-note" rows="3"></textarea>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="save-status">Save</button>
+                <p id="status-msg" class="admin-error" hidden></p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("save-status")?.addEventListener("click", async () => {
+          const status = (document.getElementById("status-select") as HTMLSelectElement).value;
+          const note = (document.getElementById("status-note") as HTMLTextAreaElement).value;
+          const msg = document.getElementById("status-msg")!;
+          try {
+            await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status, note: note || undefined }),
+            });
+            await load();
+          } catch (err: any) {
+            msg.textContent = err.message || "Failed to update.";
+            msg.hidden = false;
+          }
+        });
+      } catch (err: any) {
+        container.innerHTML = `<p class="admin-error">${err.message || "Failed to load school."}</p>`;
+      }
+    }
+
+    await load();
+  })();
+</script>

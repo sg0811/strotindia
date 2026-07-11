@@ -1,0 +1,75 @@
+---
+import "../../styles/global.css";
+import LogoMark from "../../components/LogoMark.astro";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Login · STROT</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+  </head>
+  <body class="login-body">
+    <div class="login-card">
+      <div class="login-brand">
+        <LogoMark size={36} />
+        <span>STROT Admin</span>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary login-submit">Log in</button>
+        <p class="admin-error" id="login-error" hidden></p>
+      </form>
+    </div>
+
+    <script>
+      const form = document.getElementById("login-form") as HTMLFormElement;
+      const errorEl = document.getElementById("login-error")!;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorEl.hidden = true;
+        const email = (document.getElementById("email") as HTMLInputElement).value;
+        const password = (document.getElementById("password") as HTMLInputElement).value;
+
+        const res = await fetch("/api/admin/login", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errorEl.textContent = data.error || "Could not log in.";
+          errorEl.hidden = false;
+          return;
+        }
+        window.location.href = "/admin/";
+      });
+    </script>
+
+    <style>
+      .login-body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--color-bg);
+        font-family: var(--font-body);
+      }
+      .login-card { width: 100%; max-width: 22rem; background: var(--color-bg-raised); border: 1px solid var(--color-line); border-radius: var(--radius-lg); padding: var(--space-7); }
+      .login-brand { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: 700; color: var(--color-green-ink); margin-bottom: var(--space-6); font-size: var(--text-lg); }
+      .login-submit { width: 100%; margin-top: var(--space-2); }
+    </style>
+  </body>
+</html>

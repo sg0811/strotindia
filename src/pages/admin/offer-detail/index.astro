@@ -1,0 +1,121 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Offer Detail" activeNav="offers">
+  <div class="admin-header">
+    <h1 id="offer-title">Offer</h1>
+    <a class="btn btn-tertiary btn-sm" href="/admin/offers/">Back to Offers</a>
+  </div>
+  <div id="detail-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate, escapeHtml } from "../../../scripts/adminClient";
+
+  const OFFER_STATUSES = [
+    "Submitted", "Under Review", "Available", "Potential Match", "Matched",
+    "Handover Scheduled", "Completed", "Withdrawn", "Not Suitable",
+  ];
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+
+    const ref = new URLSearchParams(window.location.search).get("ref");
+    const container = document.getElementById("detail-content")!;
+    if (!ref) {
+      container.innerHTML = '<p class="admin-error">No reference number given.</p>';
+      return;
+    }
+
+    async function load() {
+      try {
+        const data = await apiFetch(`/api/admin/offers/${encodeURIComponent(ref!)}`);
+        const o = data.offer;
+        document.getElementById("offer-title")!.textContent = o.reference_number;
+
+        container.innerHTML = `
+          <div class="admin-detail-grid">
+            <div>
+              <div class="admin-card">
+                <h2>Details</h2>
+                <dl class="admin-kv">
+                  <dt>Giver</dt><dd>${escapeHtml(o.giver_name)}</dd>
+                  <dt>Mobile</dt><dd>${escapeHtml(o.mobile_number)}</dd>
+                  <dt>City</dt><dd>${escapeHtml(o.city)}, ${escapeHtml(o.locality)}</dd>
+                  <dt>Quantity</dt><dd>${escapeHtml(o.quantity_range)}</dd>
+                  <dt>Condition</dt><dd>${escapeHtml(o.condition)}</dd>
+                  <dt>Material</dt><dd>${data.materialTypes.join(", ") || "—"}</dd>
+                  <dt>Class/Exam</dt><dd>${data.classesExams.join(", ") || "—"}</dd>
+                  <dt>Subjects</dt><dd>${data.subjects.join(", ") || "—"}</dd>
+                  <dt>Description</dt><dd>${escapeHtml(o.description || "—")}</dd>
+                  <dt>Submitted</dt><dd>${fmtDate(o.created_at)}</dd>
+                </dl>
+              </div>
+              ${
+                data.images.length > 0
+                  ? `<div class="admin-card"><h2>Photos</h2><div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+                    ${data.images
+                      .map(
+                        (img: any) =>
+                          `<a href="/api/admin/images/${img.id}" target="_blank" rel="noopener"><img src="/api/admin/images/${img.id}" alt="${escapeHtml(img.image_type)}" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--color-line);" /></a>`
+                      )
+                      .join("")}
+                  </div></div>`
+                  : ""
+              }
+              <div class="admin-card">
+                <h2>Status History</h2>
+                ${
+                  data.history.length === 0
+                    ? '<p class="admin-empty">No history yet.</p>'
+                    : `<dl class="admin-kv">${data.history
+                        .map((h: any) => `<dt>${fmtDate(h.changed_at)}</dt><dd>${h.old_status ?? "—"} → <strong>${h.new_status}</strong>${h.note ? ` — ${escapeHtml(h.note)}` : ""}</dd>`)
+                        .join("")}</dl>`
+                }
+              </div>
+            </div>
+            <div>
+              <div class="admin-card">
+                <h2>Update Status</h2>
+                <div class="field">
+                  <label for="status-select">Status</label>
+                  <select id="status-select">
+                    ${OFFER_STATUSES.map((s) => `<option value="${s}" ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="status-note">Note (optional)</label>
+                  <textarea id="status-note" rows="3"></textarea>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="save-status">Save Status</button>
+                <p id="status-msg" class="admin-error" hidden></p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("save-status")?.addEventListener("click", async () => {
+          const status = (document.getElementById("status-select") as HTMLSelectElement).value;
+          const note = (document.getElementById("status-note") as HTMLTextAreaElement).value;
+          const msg = document.getElementById("status-msg")!;
+          try {
+            await apiFetch(`/api/admin/offers/${encodeURIComponent(ref!)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ status, note: note || undefined }),
+            });
+            await load();
+          } catch (err: any) {
+            msg.textContent = err.message || "Failed to update.";
+            msg.hidden = false;
+          }
+        });
+      } catch (err: any) {
+        container.innerHTML = `<p class="admin-error">${err.message || "Failed to load offer."}</p>`;
+      }
+    }
+
+    await load();
+  })();
+</script>

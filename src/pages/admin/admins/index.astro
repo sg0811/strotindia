@@ -1,0 +1,123 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Admins" activeNav="admins">
+  <div class="admin-header">
+    <h1>Manage Admins</h1>
+  </div>
+
+  <div class="admin-card">
+    <h2>Add an Admin</h2>
+    <form id="create-admin-form" class="admin-toolbar">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="field">
+        <label for="password">Temporary Password</label>
+        <input type="text" id="password" name="password" required minlength="10" placeholder="At least 10 characters" />
+      </div>
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role">
+          <option value="admin">Admin</option>
+          <option value="super_admin">Super Admin</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Add Admin</button>
+    </form>
+    <p id="create-admin-msg" class="admin-error" hidden></p>
+  </div>
+
+  <div id="list-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate } from "../../../scripts/adminClient";
+
+  let myId = -1;
+
+  async function removeAdmin(id: number) {
+    if (!confirm("Remove this admin's access?")) return;
+    try {
+      await apiFetch(`/api/admin/admins/${id}`, { method: "DELETE" });
+      await load();
+    } catch (err: any) {
+      alert(err.message || "Failed to remove admin.");
+    }
+  }
+
+  async function load() {
+    const container = document.getElementById("list-content")!;
+    container.innerHTML = '<p class="admin-loading">Loading…</p>';
+    try {
+      const data = await apiFetch("/api/admin/admins");
+      container.innerHTML = `
+        <div class="admin-table-wrap"><div class="table-scroll"><table class="admin-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last Login</th><th>Added</th><th></th></tr></thead>
+          <tbody>
+            ${data.admins
+              .map(
+                (a: any) => `<tr>
+                  <td>${a.name}</td>
+                  <td>${a.email}</td>
+                  <td><span class="status-pill">${a.role === "super_admin" ? "Super Admin" : "Admin"}</span></td>
+                  <td>${a.last_login_at ? fmtDate(a.last_login_at) : "Never"}</td>
+                  <td>${fmtDate(a.created_at)}</td>
+                  <td>${a.id === myId ? "" : `<button type="button" class="btn btn-tertiary btn-sm remove-admin-btn" data-id="${a.id}">Remove</button>`}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table></div></div>
+      `;
+      container.querySelectorAll<HTMLButtonElement>(".remove-admin-btn").forEach((btn) => {
+        btn.addEventListener("click", () => removeAdmin(Number(btn.dataset.id)));
+      });
+    } catch (err: any) {
+      container.innerHTML = `<p class="admin-error">${err.message || "Failed to load admins."}</p>`;
+    }
+  }
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+    if (session.role !== "super_admin") {
+      document.getElementById("list-content")!.innerHTML = '<p class="admin-error">Super admin access required.</p>';
+      document.getElementById("create-admin-form")?.closest(".admin-card")?.remove();
+      return;
+    }
+    myId = session.id;
+
+    document.getElementById("create-admin-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const fd = new FormData(form);
+      const msg = document.getElementById("create-admin-msg")!;
+      msg.hidden = true;
+      try {
+        await apiFetch("/api/admin/admins", {
+          method: "POST",
+          body: JSON.stringify({
+            name: fd.get("name"),
+            email: fd.get("email"),
+            password: fd.get("password"),
+            role: fd.get("role"),
+          }),
+        });
+        form.reset();
+        await load();
+      } catch (err: any) {
+        msg.textContent = err.message || "Failed to add admin.";
+        msg.hidden = false;
+      }
+    });
+
+    load();
+  })();
+</script>

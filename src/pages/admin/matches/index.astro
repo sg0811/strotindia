@@ -1,0 +1,116 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Matches" activeNav="matches">
+  <div class="admin-header">
+    <h1>Matches</h1>
+  </div>
+
+  <div class="admin-card">
+    <h2>Create a Match</h2>
+    <form id="create-match-form" class="admin-toolbar">
+      <div class="field">
+        <label for="offer-ref">Offer Reference</label>
+        <input type="text" id="offer-ref" name="offerRef" placeholder="STROT-O-2026-0001" required />
+      </div>
+      <div class="field">
+        <label for="request-ref">Request Reference</label>
+        <input type="text" id="request-ref" name="requestRef" placeholder="STROT-R-2026-0001" required />
+      </div>
+      <div class="field">
+        <label for="match-notes">Notes (optional)</label>
+        <input type="text" id="match-notes" name="notes" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Create Match</button>
+    </form>
+    <p id="create-match-msg" class="admin-error" hidden></p>
+  </div>
+
+  <div id="list-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate } from "../../../scripts/adminClient";
+
+  const MATCH_STATUSES = ["Proposed", "Contacting Parties", "Confirmed", "Handover Scheduled", "Completed", "Cancelled"];
+
+  async function updateMatchStatus(id: number, status: string) {
+    try {
+      await apiFetch(`/api/admin/matches/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
+      await load();
+    } catch {
+      alert("Failed to update match status.");
+    }
+  }
+
+  async function load() {
+    const container = document.getElementById("list-content")!;
+    container.innerHTML = '<p class="admin-loading">Loading…</p>';
+    try {
+      const data = await apiFetch("/api/admin/matches");
+      if (data.matches.length === 0) {
+        container.innerHTML = '<p class="admin-empty">No matches yet.</p>';
+        return;
+      }
+      container.innerHTML = `
+        <div class="admin-table-wrap"><div class="table-scroll"><table class="admin-table">
+          <thead><tr><th>Offer</th><th>Giver</th><th>Request</th><th>Student</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody>
+            ${data.matches
+              .map(
+                (m: any) => `<tr>
+                  <td><a class="row-link" href="/admin/offer-detail/?ref=${encodeURIComponent(m.offer_ref)}">${m.offer_ref}</a></td>
+                  <td>${m.giver_name}</td>
+                  <td><a class="row-link" href="/admin/request-detail/?ref=${encodeURIComponent(m.request_ref)}">${m.request_ref}</a></td>
+                  <td>${m.student_name}</td>
+                  <td>
+                    <select data-id="${m.id}" class="match-status-select">
+                      ${MATCH_STATUSES.map((st) => `<option value="${st}" ${st === m.status ? "selected" : ""}>${st}</option>`).join("")}
+                    </select>
+                  </td>
+                  <td>${fmtDate(m.created_at)}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table></div></div>
+      `;
+      container.querySelectorAll<HTMLSelectElement>(".match-status-select").forEach((sel) => {
+        sel.addEventListener("change", () => updateMatchStatus(Number(sel.dataset.id), sel.value));
+      });
+    } catch (err: any) {
+      container.innerHTML = `<p class="admin-error">${err.message || "Failed to load matches."}</p>`;
+    }
+  }
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+
+    document.getElementById("create-match-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const fd = new FormData(form);
+      const msg = document.getElementById("create-match-msg")!;
+      msg.hidden = true;
+      try {
+        await apiFetch("/api/admin/matches", {
+          method: "POST",
+          body: JSON.stringify({
+            offerRef: fd.get("offerRef"),
+            requestRef: fd.get("requestRef"),
+            notes: fd.get("notes") || undefined,
+          }),
+        });
+        form.reset();
+        await load();
+      } catch (err: any) {
+        msg.textContent = err.message || "Failed to create match.";
+        msg.hidden = false;
+      }
+    });
+
+    load();
+  })();
+</script>

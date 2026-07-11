@@ -1,0 +1,90 @@
+---
+import AdminLayout from "../../layouts/AdminLayout.astro";
+---
+
+<AdminLayout title="Dashboard" activeNav="dashboard">
+  <div class="admin-header">
+    <h1>Dashboard</h1>
+  </div>
+  <div id="dashboard-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch } from "../../scripts/adminClient";
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+
+    const container = document.getElementById("dashboard-content")!;
+    try {
+      const [offers, requests, schools, volunteers, matches] = await Promise.all([
+        apiFetch("/api/admin/offers?page=1"),
+        apiFetch("/api/admin/requests?page=1"),
+        apiFetch("/api/admin/schools?page=1"),
+        apiFetch("/api/admin/volunteers?page=1"),
+        apiFetch("/api/admin/matches"),
+      ]);
+
+      const cards = [
+        { label: "Total Offers", value: offers.total, href: "/admin/offers/" },
+        { label: "Total Requests", value: requests.total, href: "/admin/requests/" },
+        { label: "School Partners", value: schools.total, href: "/admin/schools/" },
+        { label: "Volunteers", value: volunteers.total, href: "/admin/volunteers/" },
+        { label: "Matches", value: matches.matches.length, href: "/admin/matches/" },
+      ];
+
+      const recentOffers = offers.offers.slice(0, 5);
+      const recentRequests = requests.requests.slice(0, 5);
+
+      container.innerHTML = `
+        <div class="admin-stat-grid">
+          ${cards
+            .map(
+              (c) => `<a href="${c.href}" style="text-decoration:none;color:inherit;">
+                <div class="admin-stat-card">
+                  <div class="admin-stat-card__value">${c.value}</div>
+                  <div class="admin-stat-card__label">${c.label}</div>
+                </div>
+              </a>`
+            )
+            .join("")}
+        </div>
+        <div class="admin-detail-grid">
+          <div class="admin-card">
+            <h2>Recent Offers</h2>
+            ${
+              recentOffers.length === 0
+                ? '<p class="admin-empty">No offers yet.</p>'
+                : `<div class="table-scroll"><table class="admin-table"><thead><tr><th>Ref</th><th>Giver</th><th>City</th><th>Status</th></tr></thead><tbody>
+              ${recentOffers
+                .map(
+                  (o: any) =>
+                    `<tr><td><a class="row-link" href="/admin/offer-detail/?ref=${encodeURIComponent(o.reference_number)}">${o.reference_number}</a></td><td>${o.giver_name}</td><td>${o.city}</td><td><span class="status-pill">${o.status}</span></td></tr>`
+                )
+                .join("")}
+              </tbody></table></div>`
+            }
+          </div>
+          <div class="admin-card">
+            <h2>Recent Requests</h2>
+            ${
+              recentRequests.length === 0
+                ? '<p class="admin-empty">No requests yet.</p>'
+                : `<div class="table-scroll"><table class="admin-table"><thead><tr><th>Ref</th><th>Student</th><th>City</th><th>Status</th></tr></thead><tbody>
+              ${recentRequests
+                .map(
+                  (r: any) =>
+                    `<tr><td><a class="row-link" href="/admin/request-detail/?ref=${encodeURIComponent(r.reference_number)}">${r.reference_number}</a></td><td>${r.student_name}</td><td>${r.city}</td><td><span class="status-pill">${r.status}</span></td></tr>`
+                )
+                .join("")}
+              </tbody></table></div>`
+            }
+          </div>
+        </div>
+      `;
+    } catch (err: any) {
+      container.innerHTML = `<p class="admin-error">${err.message || "Failed to load dashboard."}</p>`;
+    }
+  })();
+</script>

@@ -1,0 +1,103 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+import { CITIES } from "../../../shared/formOptions";
+---
+
+<AdminLayout title="Requests" activeNav="requests">
+  <div class="admin-header">
+    <h1>Requests</h1>
+    <a class="btn btn-tertiary btn-sm" href="/api/admin/export/requests" download>Export CSV</a>
+  </div>
+
+  <form class="admin-toolbar" id="filter-form">
+    <div class="field">
+      <label for="search">Search</label>
+      <input type="text" id="search" name="search" placeholder="Reference or name" />
+    </div>
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All statuses</option>
+        {["Submitted", "Under Review", "Awaiting Verification", "Verified", "Potential Match", "Matched", "Handover Scheduled", "Fulfilled", "Closed", "Unable to Match"].map((s) => (
+          <option value={s}>{s}</option>
+        ))}
+      </select>
+    </div>
+    <div class="field">
+      <label for="city">City</label>
+      <select id="city" name="city">
+        <option value="">All cities</option>
+        {CITIES.map((c) => <option value={c}>{c}</option>)}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+  </form>
+
+  <div id="list-content" class="admin-loading">Loading…</div>
+</AdminLayout>
+
+<script>
+  import { requireAuth, apiFetch, fmtDate } from "../../../scripts/adminClient";
+
+  function currentQuery(page: number) {
+    const form = document.getElementById("filter-form") as HTMLFormElement;
+    const params = new URLSearchParams();
+    const fd = new FormData(form);
+    for (const [k, v] of fd.entries()) if (v) params.set(k, String(v));
+    params.set("page", String(page));
+    return params.toString();
+  }
+
+  async function load(page = 1) {
+    const container = document.getElementById("list-content")!;
+    container.innerHTML = '<p class="admin-loading">Loading…</p>';
+    try {
+      const data = await apiFetch(`/api/admin/requests?${currentQuery(page)}`);
+      if (data.requests.length === 0) {
+        container.innerHTML = '<p class="admin-empty">No requests match these filters.</p>';
+        return;
+      }
+      const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
+      container.innerHTML = `
+        <div class="admin-table-wrap"><div class="table-scroll"><table class="admin-table">
+          <thead><tr><th>Reference</th><th>Student</th><th>City</th><th>Class</th><th>Subjects</th><th>Status</th><th>Verification</th><th>Submitted</th></tr></thead>
+          <tbody>
+            ${data.requests
+              .map(
+                (r: any) => `<tr>
+                  <td><a class="row-link" href="/admin/request-detail/?ref=${encodeURIComponent(r.reference_number)}">${r.reference_number}</a></td>
+                  <td>${r.student_name}<br><span style="color:var(--color-ink-faint)">${r.mobile_number}</span></td>
+                  <td>${r.city}</td>
+                  <td>${r.current_class}</td>
+                  <td>${r.subjects.join(", ")}</td>
+                  <td><span class="status-pill">${r.status}</span></td>
+                  <td><span class="status-pill">${r.verification_status}</span></td>
+                  <td>${fmtDate(r.created_at)}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table></div></div>
+        <div class="admin-pagination">
+          <button type="button" class="btn btn-tertiary btn-sm" id="prev-page" ${page <= 1 ? "disabled" : ""}>Previous</button>
+          <span>Page ${page} of ${totalPages} (${data.total} total)</span>
+          <button type="button" class="btn btn-tertiary btn-sm" id="next-page" ${page >= totalPages ? "disabled" : ""}>Next</button>
+        </div>
+      `;
+      document.getElementById("prev-page")?.addEventListener("click", () => load(page - 1));
+      document.getElementById("next-page")?.addEventListener("click", () => load(page + 1));
+    } catch (err: any) {
+      container.innerHTML = `<p class="admin-error">${err.message || "Failed to load requests."}</p>`;
+    }
+  }
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+    document.getElementById("filter-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      load(1);
+    });
+    load(1);
+  })();
+</script>
