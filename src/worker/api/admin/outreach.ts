@@ -1,0 +1,96 @@
+import type { Env } from "../../lib/env";
+import { requireAdmin } from "../../lib/auth";
+import { jsonResponse, ValidationError } from "../../lib/validate";
+import { sendEmail } from "../../lib/email";
+
+const SITE_URL = "https://strotindia.org";
+
+async function fetchAssetAsBase64(env: Env, path: string): Promise<string> {
+  const res = await env.ASSETS.fetch(new Request(`https://assets.local${path}`));
+  if (!res.ok) throw new Error(`Could not load asset ${path}`);
+  const buffer = await res.arrayBuffer();
+  let binary = "";
+  const bytes = new Uint8Array(buffer);
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary);
+}
+
+export async function handleSendSchoolOutreach(request: Request, env: Env, ref: string): Promise<Response> {
+  const session = await requireAdmin(request, env.ADMIN_SESSION_SECRET);
+  if (session instanceof Response) return session;
+
+  try {
+    const school = await env.DB.prepare(
+      `SELECT school_name, coordinator_name, email FROM school_partners WHERE reference_number = ?;`
+    )
+      .bind(ref)
+      .first<{ school_name: string; coordinator_name: string; email: string | null }>();
+
+    if (!school) throw new ValidationError("School not found");
+    if (!school.email) throw new ValidationError("This school has no email on file — nothing to send to");
+
+    const [brochurePdf, schoolsQr, requestQr] = await Promise.all([
+      fetchAssetAsBase64(env, "/brochure/strot-school-brochure.pdf"),
+      fetchAssetAsBase64(env, "/qr/schools.png"),
+      fetchAssetAsBase64(env, "/qr/request-books.png"),
+    ]);
+
+    const schoolFormUrl = `${SITE_URL}/schools/#school-form`;
+    const requestFormUrl = `${SITE_URL}/request-books/#request-form`;
+
+    const html = `
+      <div style="font-family:'Segoe UI',sans-serif;max-width:560px;color:#1B2624;">
+        <p style="color:#0C7A44;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 10px;">STROT · From Sources to Resources</p>
+        <h2 style="font-family:Georgia,serif;color:#0A5636;margin:0 0 16px;">Help the right books reach the right students at ${school.school_name}</h2>
+        <p style="color:#4E5F59;line-height:1.6;">Dear ${school.coordinator_name || "Coordinator"},</p>
+        <p style="color:#4E5F59;line-height:1.6;">
+          Every year, valuable academic books, reference material and coaching modules go unused after
+          students complete Classes 9–12 and competitive examinations. At the same time, other capable,
+          motivated students may find some of these resources difficult to access. STROT is a community
+          initiative connecting useful academic resources with learners who can benefit from them — through
+          thoughtful matching, not indiscriminate collection.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;">
+          We'd like to invite ${school.school_name} to partner with us — nominate a coordinator, help
+          identify genuine student requirements, and support students in requesting resources they
+          actually need. There's no fee and no significant administrative burden.
+        </p>
+        <div style="margin:28px 0;">
+          <a href="${schoolFormUrl}" style="background:#0C7A44;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;display:inline-block;margin-right:12px;">Register School Interest</a>
+          <a href="${requestFormUrl}" style="background:#1FA855;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;display:inline-block;">Request Resources for Students</a>
+        </div>
+        <p style="color:#4E5F59;line-height:1.6;">
+          A printable brochure is attached, with QR codes linking directly to both forms — once you've
+          identified a coordinator, please add their name and contact to the brochure and share it on your
+          notice board and WhatsApp groups.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;margin-top:24px;">
+          Questions? Just reply to this email, or reach us on WhatsApp at
+          <a href="https://wa.me/919599692405" style="color:#0C7A44;">+91 95996 92405</a>.
+        </p>
+        <p style="color:#7C8B84;font-size:13px;margin-top:32px;">— Team STROT · strotindia.org</p>
+      </div>
+    `;
+
+    const result = await sendEmail(env, {
+      to: school.email,
+      subject: `Partner with STROT — help students at ${school.school_name} access learning resources`,
+      html,
+      attachments: [
+        { filename: "STROT-School-Brochure.pdf", content: brochurePdf },
+        { filename: "STROT-Register-School-QR.png", content: schoolsQr },
+        { filename: "STROT-Request-Resources-QR.png", content: requestQr },
+      ],
+    });
+
+    if (!result.ok) {
+      return jsonResponse({ ok: false, error: result.error || "Failed to send email" }, 502);
+    }
+
+    return jsonResponse({ ok: true });
+  } catch (err) {
+    if (err instanceof ValidationError) return jsonResponse({ ok: false, error: err.message }, 400);
+    console.error("school outreach send failed", err);
+    return jsonResponse({ ok: false, error: "Something went wrong. Please try again." }, 500);
+  }
+}

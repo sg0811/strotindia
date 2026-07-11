@@ -12,6 +12,7 @@ import { handleListMatches, handleCreateMatch, handleUpdateMatch } from "./api/a
 import { handleListAdmins, handleCreateAdmin, handleDeleteAdmin } from "./api/admin/admins";
 import { handleExport } from "./api/admin/export";
 import { handleGetImage } from "./api/admin/images";
+import { handleSendSchoolOutreach } from "./api/admin/outreach";
 import { jsonResponse } from "./lib/validate";
 
 export default {
@@ -52,6 +53,9 @@ export default {
         if (seg.length === 3 && method === "GET") return await handleListSchools(request, env);
         if (seg.length === 4 && method === "GET") return await handleGetSchool(request, env, seg[3]);
         if (seg.length === 4 && method === "PATCH") return await handleUpdateSchool(request, env, seg[3]);
+        if (seg.length === 5 && seg[4] === "send-welcome" && method === "POST") {
+          return await handleSendSchoolOutreach(request, env, seg[3]);
+        }
       }
 
       // ---- admin: volunteers ----

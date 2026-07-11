@@ -1,0 +1,123 @@
+---
+import AdminLayout from "../../../layouts/AdminLayout.astro";
+
+const templates = [
+  {
+    key: "give-books",
+    title: "Give Books",
+    qr: "/qr/give-books.png",
+    message: `STROT — From Sources to Resources
+
+Your old Class 9-12 books, JEE/NEET/MHT-CET preparation material or coaching modules may not be useful to you anymore — but somewhere, another student is looking for exactly that.
+
+A book has value as paper. It has greater value while it can still help someone learn.
+
+STROT connects useful academic resources with students who genuinely need them — through thoughtful matching, not a general collection drive.
+
+Offer your books here: https://strotindia.org/give-books`,
+  },
+  {
+    key: "request-books",
+    title: "Request Books",
+    qr: "/qr/request-books.png",
+    message: `STROT — From Sources to Resources
+
+Looking for a specific textbook, reference book, question bank or coaching module for Class 9-12, JEE, NEET, MHT-CET or BITSAT preparation?
+
+STROT connects students with useful academic resources that other students no longer need — at no cost.
+
+Tell us what would help: https://strotindia.org/request-books
+
+Being specific about your class, subject and exam helps us find the right match faster.`,
+  },
+  {
+    key: "schools",
+    title: "Schools & Teachers",
+    qr: "/qr/schools.png",
+    message: `STROT — From Sources to Resources
+
+We're inviting schools and teachers to help us identify genuine student resource needs, so we can connect students with useful books and study material that other students have outgrown.
+
+No fee, minimal administrative work — just help us understand what your students need.
+
+Partner with us: https://strotindia.org/schools`,
+  },
+  {
+    key: "support",
+    title: "Join Hands (Volunteer)",
+    qr: "/qr/support.png",
+    message: `STROT — From Sources to Resources
+
+Help useful academic resources reach the students who need them. We're looking for volunteers for outreach, resource verification, matching coordination, local transport support, and more — as little or as much time as you can give.
+
+Join hands: https://strotindia.org/about#join-hands`,
+  },
+];
+---
+
+<AdminLayout title="Outreach" activeNav="outreach">
+  <div class="admin-header">
+    <h1>Outreach Templates</h1>
+  </div>
+  <p style="color:var(--color-ink-soft);max-width:60ch;margin-bottom:var(--space-6);">
+    Ready-to-send WhatsApp messages. "Open in WhatsApp" pre-fills the text — you pick the
+    contact or group yourself. WhatsApp text can't embed images, so download the QR code
+    separately and attach it in the same chat.
+  </p>
+
+  <div class="outreach-grid">
+    {templates.map((t) => (
+      <div class="admin-card outreach-card">
+        <h2>{t.title}</h2>
+        <textarea readonly rows="10" class="outreach-text" data-key={t.key}>{t.message}</textarea>
+        <div class="outreach-actions">
+          <button type="button" class="btn btn-tertiary btn-sm outreach-copy" data-key={t.key}>Copy Text</button>
+          <a
+            class="btn btn-primary btn-sm outreach-whatsapp"
+            href={`https://wa.me/?text=${encodeURIComponent(t.message)}`}
+            target="_blank"
+            rel="noopener"
+          >
+            Open in WhatsApp
+          </a>
+          <a class="btn btn-tertiary btn-sm" href={t.qr} download>Download QR</a>
+        </div>
+        <img src={t.qr} alt={`${t.title} QR code`} class="outreach-qr-preview" />
+      </div>
+    ))}
+  </div>
+</AdminLayout>
+
+<script>
+  import { requireAuth } from "../../../scripts/adminClient";
+
+  (async () => {
+    const session = await requireAuth();
+    if (!session) return;
+  })();
+
+  document.querySelectorAll<HTMLButtonElement>(".outreach-copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const key = btn.dataset.key;
+      const textarea = document.querySelector<HTMLTextAreaElement>(`.outreach-text[data-key="${key}"]`);
+      if (!textarea) return;
+      await navigator.clipboard.writeText(textarea.value);
+      const original = btn.textContent;
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = original), 1500);
+    });
+  });
+</script>
+
+<style>
+  .outreach-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  @media (max-width: 900px) { .outreach-grid { grid-template-columns: 1fr; } }
+  .outreach-card h2 { margin-bottom: var(--space-3); }
+  .outreach-text {
+    width: 100%; font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-ink-soft);
+    background: var(--color-bg-alt); border: 1px solid var(--color-line); border-radius: var(--radius-sm);
+    padding: var(--space-3); resize: vertical; margin-bottom: var(--space-3);
+  }
+  .outreach-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .outreach-qr-preview { width: 90px; height: 90px; border: 1px solid var(--color-line); border-radius: var(--radius-sm); }
+</style>

@@ -76,9 +76,39 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                 <button type="button" class="btn btn-primary btn-sm" id="save-status">Save</button>
                 <p id="status-msg" class="admin-error" hidden></p>
               </div>
+              <div class="admin-card">
+                <h2>Outreach</h2>
+                <p style="font-size:var(--text-sm);color:var(--color-ink-soft);margin-bottom:var(--space-4);">
+                  Sends a briefing email with the school partnership form link, the student request
+                  form link, and a printable brochure (with both QR codes) attached.
+                </p>
+                ${
+                  s.email
+                    ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
+                    : `<p class="admin-error" style="color:var(--color-ink-faint);">No email on file for this school — nothing to send to.</p>`
+                }
+                <p id="outreach-msg" class="admin-error" hidden></p>
+              </div>
             </div>
           </div>
         `;
+
+        document.getElementById("send-outreach")?.addEventListener("click", async (e) => {
+          const btn = e.target as HTMLButtonElement;
+          const msg = document.getElementById("outreach-msg")!;
+          msg.hidden = true;
+          btn.disabled = true;
+          btn.textContent = "Sending…";
+          try {
+            await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}/send-welcome`, { method: "POST" });
+            btn.textContent = "Sent ✓";
+          } catch (err: any) {
+            msg.textContent = err.message || "Failed to send.";
+            msg.hidden = false;
+            btn.disabled = false;
+            btn.textContent = "Send Outreach Email";
+          }
+        });
 
         document.getElementById("save-status")?.addEventListener("click", async () => {
           const status = (document.getElementById("status-select") as HTMLSelectElement).value;
