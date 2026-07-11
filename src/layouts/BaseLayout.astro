@@ -10,6 +10,26 @@ interface Props {
 
 const { title, description } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://strotindia.org");
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "STROT",
+  alternateName: "STROT India",
+  url: "https://strotindia.org",
+  logo: "https://strotindia.org/images/favicon-512.png",
+  description:
+    "STROT is a community-based educational resource-sharing initiative connecting useful academic books and learning resources with students who need them, through thoughtful matching rather than indiscriminate collection.",
+  email: "support@strotindia.org",
+  areaServed: {
+    "@type": "City",
+    name: "Pune and Pimpri-Chinchwad",
+  },
+  sameAs: [
+    "https://www.instagram.com/strot_india/",
+    "https://www.facebook.com/profile.php?id=61591867979110",
+  ],
+};
 ---
 
 <!doctype html>
@@ -31,6 +51,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://strotind
     <meta property="og:image" content={new URL("/images/favicon-512.png", Astro.site ?? "https://strotindia.org")} />
 
     <meta name="twitter:card" content="summary" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

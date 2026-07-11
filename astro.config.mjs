@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // The site is pure static output for now — no server-rendered routes, so
 // the @astrojs/cloudflare adapter isn't needed yet. Adding it pulled in an
@@ -12,4 +13,10 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://strotindia.org',
+  integrations: [
+    sitemap({
+      // Exclude once /admin exists — protected, shouldn't be indexed.
+      filter: (page) => !page.includes('/admin'),
+    }),
+  ],
 });
