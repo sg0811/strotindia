@@ -105,8 +105,8 @@ li { margin-bottom: var(--space-2); }
 .btn-primary { background: var(--color-green); color: #fff; }
 .btn-primary:hover { background: var(--color-green-ink); color: #fff; }
 
-.btn-secondary { background: var(--color-orange); color: #fff; }
-.btn-secondary:hover { background: var(--color-orange-ink); color: #fff; }
+.btn-secondary { background: var(--color-accent); color: #fff; }
+.btn-secondary:hover { background: var(--color-accent-ink); color: #fff; }
 
 .btn-tertiary { background: transparent; color: var(--color-green); border-color: var(--color-line-strong); }
 .btn-tertiary:hover { background: var(--color-green-soft); color: var(--color-green-ink); }

@@ -1,9 +1,10 @@
 /*
   STROT design tokens.
-  Colors are drawn from the supplied logo (green giving hand / orange receiving
-  hand) rather than an invented accent — see the architecture doc, section I.
-  Exact hex values are eyeballed from the PNG and should be reconciled against
-  the source file once available.
+  Green + white, cohesively — colors sampled directly from the real logo mark
+  (public/images/logo-icon.png): a gradient from vivid green (~#14994F) to a
+  darker teal-green (~#0A6F5E). --color-accent is the brighter end of that
+  gradient, used as a second, lighter green for secondary actions and
+  highlights — not a different hue, just a second step on the same ramp.
 */
 
 :root {
@@ -17,14 +18,19 @@
   --color-line: #D7DCD1;
   --color-line-strong: #BFC7B9;
 
-  --color-green: #1E6B45;      /* primary — giving hand / wordmark */
-  --color-green-ink: #123B27;
-  --color-green-soft: #DEEBE2;
-  --color-orange: #D9791F;     /* secondary accent — receiving hand, used sparingly */
-  --color-orange-ink: #7A4110;
-  --color-orange-soft: #F6E5D2;
+  --color-green: #0C7A44;      /* primary — darker end of the mark's gradient */
+  --color-green-ink: #0A5636;
+  --color-green-soft: #E1F2E8;
+  --color-accent: #1FA855;     /* secondary — brighter end of the mark's gradient */
+  --color-accent-ink: #12703A;
+  --color-accent-soft: #E6F5EA;
 
-  --color-focus: #1E6B45;
+  --color-focus: #0C7A44;
+
+  /* Semantic only — form/validation errors. Never decorative, never used
+     alongside --color-accent, so it doesn't compete with the green+white
+     palette; kept separate because green-for-errors would read as success. */
+  --color-warn: #B3411F;
 
   /* ---- type ---- */
   --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -73,14 +79,15 @@
   --color-line: #25423B;
   --color-line-strong: #345850;
 
-  --color-green: #52BF8A;
-  --color-green-ink: #C4F0DA;
-  --color-green-soft: #17332A;
-  --color-orange: #E5A25A;
-  --color-orange-ink: #F6D9B6;
-  --color-orange-soft: #32250F;
+  --color-green: #4CC385;
+  --color-green-ink: #BFEFD5;
+  --color-green-soft: #163A28;
+  --color-accent: #5ED98A;
+  --color-accent-ink: #C8F5D8;
+  --color-accent-soft: #17402A;
 
-  --color-focus: #52BF8A;
+  --color-focus: #4CC385;
+  --color-warn: #E0A26C;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
@@ -96,14 +103,15 @@
     --color-line: #25423B;
     --color-line-strong: #345850;
 
-    --color-green: #52BF8A;
-    --color-green-ink: #C4F0DA;
-    --color-green-soft: #17332A;
-    --color-orange: #E5A25A;
-    --color-orange-ink: #F6D9B6;
-    --color-orange-soft: #32250F;
+    --color-green: #4CC385;
+    --color-green-ink: #BFEFD5;
+    --color-green-soft: #163A28;
+    --color-accent: #5ED98A;
+    --color-accent-ink: #C8F5D8;
+    --color-accent-soft: #17402A;
 
-    --color-focus: #52BF8A;
+    --color-focus: #4CC385;
+    --color-warn: #E0A26C;
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
   }
