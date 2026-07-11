@@ -1,0 +1,110 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import IconTile from "../../components/IconTile.astro";
+import NumberedStep from "../../components/NumberedStep.astro";
+import Icon from "../../components/Icon.astro";
+
+const asks = [
+  "A single teacher or coordinator.",
+  "Clear identification of student needs.",
+  "Lightweight verification and support.",
+  "Coordination of handovers where possible.",
+  "Feedback on the usefulness of matches.",
+];
+const doNotAsks = [
+  "Any financial contribution.",
+  "Heavy administrative work.",
+  "Storage of books (unless mutually agreed).",
+  "Public disclosure of student circumstances.",
+  "Intrusive documentation or income proof.",
+];
+---
+
+<PostLayout
+  title="Why Teachers Are Essential to Meaningful Book Redistribution"
+  description="Teachers understand learners. Learners need the right resources. Together, we create better matches."
+  date="9 June 2025"
+>
+  <div class="lead-panel">
+    <p class="lead-panel__title">You understand the learner. Help us understand the need.</p>
+    <p class="lead-panel__body">Teachers are closest to students' academic journeys. Your insight helps ensure the right resources reach the right learners at the right time.</p>
+  </div>
+
+  <h2>Why Teachers Make the Difference</h2>
+  <div class="card-grid card-grid--3">
+    <IconTile icon="users" title="Know the students">You understand their strengths, challenges, and goals.</IconTile>
+    <IconTile icon="target" title="Know the context">You know the class level, syllabus and exam requirements.</IconTile>
+    <IconTile icon="book" title="Know what helps">You know which type of resource can genuinely make a difference.</IconTile>
+    <IconTile icon="clock" title="Know the right timing" tone="orange">You can identify when a resource can help the most.</IconTile>
+    <IconTile icon="shield" title="Ensure genuine need" tone="orange">You help validate that the request is real and relevant.</IconTile>
+    <IconTile icon="handshake" title="Build trust &amp; dignity">You ensure the process remains respectful and student-centric.</IconTile>
+  </div>
+
+  <h2>How Schools and Teachers Can Partner with STROT</h2>
+  <div class="card-grid card-grid--4">
+    <NumberedStep number={1} title="Nominate a Coordinator">Choose a teacher as the STROT point of contact.</NumberedStep>
+    <NumberedStep number={2} title="Identify Student Requirements">Understand what resources your students need.</NumberedStep>
+    <NumberedStep number={3} title="Submit or Support Requests">Help students submit accurate and specific requests.</NumberedStep>
+    <NumberedStep number={4} title="Provide Lightweight Validation">Confirm that the need is genuine and educational.</NumberedStep>
+    <NumberedStep number={5} title="Enable Resource Matching">STROT matches available resources with the need.</NumberedStep>
+    <NumberedStep number={6} title="Coordinate Handover">Help ensure resources reach the right student.</NumberedStep>
+    <NumberedStep number={7} title="Share Feedback">Your feedback helps us improve the process.</NumberedStep>
+  </div>
+
+  <div class="two-col">
+    <div class="card ask-card">
+      <h3>What We Ask From Schools</h3>
+      <ul class="check-list">
+        {asks.map((item) => (<li><Icon name="check" size={16} /> <span>{item}</span></li>))}
+      </ul>
+    </div>
+    <div class="card no-ask-card">
+      <h3>What We Do Not Ask</h3>
+      <ul class="check-list check-list--x">
+        {doNotAsks.map((item) => (<li><span class="x-mark">✕</span> <span>{item}</span></li>))}
+      </ul>
+    </div>
+  </div>
+
+  <h2>A Real Impact Multiplier</h2>
+  <p>One teacher can help identify needs for dozens or even hundreds of students every year. Your few hours of involvement can help many learners access the resources they need to succeed.</p>
+  <blockquote class="pull-quote">"A book that has completed one student's journey can help another begin theirs. Together, we can make that happen."</blockquote>
+
+  <div class="final-banner">
+    <h2>Partner with STROT.</h2>
+    <p>Help the right books reach the right students.</p>
+    <div class="final-banner__actions">
+      <a href="/schools" class="btn btn-primary">Partner With STROT</a>
+      <a href="/schools" class="btn btn-secondary">Request Resources for Students</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .lead-panel { background: var(--color-green-soft); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-5) 0 var(--space-6); }
+  .lead-panel__title { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-green-ink); margin-bottom: var(--space-2); }
+  .lead-panel__body { color: var(--color-ink-soft); margin: 0; max-width: none; }
+
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 900px) { .card-grid--3, .card-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--3, .card-grid--4 { grid-template-columns: 1fr; } }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-6) 0; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .ask-card { background: var(--color-green-soft); }
+  .no-ask-card { background: var(--color-orange-soft); }
+  .two-col h3 { margin-bottom: var(--space-3); }
+
+  .check-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+  .check-list li { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .check-list li :global(svg) { color: var(--color-green); flex: none; margin-top: 2px; }
+  .check-list--x .x-mark { color: var(--color-orange); font-weight: 700; flex: none; }
+
+  .pull-quote { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); color: var(--color-green-ink); border: none; padding: 0; margin: var(--space-5) 0 var(--space-6); }
+
+  .final-banner { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: var(--space-7); margin-top: var(--space-7); }
+  .final-banner h2 { margin-bottom: var(--space-2); }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

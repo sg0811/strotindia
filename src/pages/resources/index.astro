@@ -3,16 +3,46 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const posts = [
   {
-    slug: "why-collecting-books-is-not-enough",
-    title: "Why Collecting Books Is Not Enough",
-    description: "The real challenge is helping the right educational resource reach the right learner, at the right time.",
-    date: "20 May 2025",
+    slug: "reuse-before-recycling",
+    title: "Reuse Before Recycling: A Better Journey for Educational Resources",
+    description: "Recycling has its place. But when a book can still teach, let's help it create one more opportunity.",
+    date: "23 June 2025",
+  },
+  {
+    slug: "before-you-sell-old-study-material-as-scrap",
+    title: "Before You Sell Old Study Material as Scrap, Ask These Five Questions",
+    description: "A few minutes of thought can help your books create more value — for a learner, for the planet, and for the community.",
+    date: "16 June 2025",
+  },
+  {
+    slug: "why-teachers-are-essential",
+    title: "Why Teachers Are Essential to Meaningful Book Redistribution",
+    description: "Teachers understand learners. Learners need the right resources. Together, we create better matches.",
+    date: "9 June 2025",
+  },
+  {
+    slug: "how-to-make-a-useful-book-request",
+    title: "How to Make a Useful Book Request",
+    description: "The more specific you are, the better we can match you with the right resource.",
+    date: "2 June 2025",
+  },
+  {
+    slug: "which-books-are-worth-passing-forward",
+    title: "Which Books and Coaching Materials Are Worth Passing Forward?",
+    description: "A practical guide to help you identify resources that can truly help another learner.",
+    date: "30 May 2025",
   },
   {
     slug: "a-book-has-two-values",
     title: "A Book Has Two Values: Paper and Knowledge",
     description: "Recycling preserves the first. Reuse can preserve both.",
     date: "27 May 2025",
+  },
+  {
+    slug: "why-collecting-books-is-not-enough",
+    title: "Why Collecting Books Is Not Enough",
+    description: "The real challenge is helping the right educational resource reach the right learner, at the right time.",
+    date: "20 May 2025",
   },
 ];
 ---
@@ -46,8 +76,9 @@ const posts = [
 </BaseLayout>
 
 <style>
-  .post-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
-  @media (max-width: 700px) { .post-list { grid-template-columns: 1fr; } }
+  .post-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+  @media (max-width: 980px) { .post-list { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .post-list { grid-template-columns: 1fr; } }
   .post-card {
     display: block;
     background: var(--color-bg-raised);

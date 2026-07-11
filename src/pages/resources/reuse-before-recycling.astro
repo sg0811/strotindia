@@ -1,0 +1,98 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import IconTile from "../../components/IconTile.astro";
+import Callout from "../../components/Callout.astro";
+import Icon from "../../components/Icon.astro";
+---
+
+<PostLayout
+  title="Reuse Before Recycling: A Better Journey for Educational Resources"
+  description="Recycling has its place. But when a book can still teach, let's help it create one more opportunity."
+  date="23 June 2025"
+>
+  <div class="lead-panel">
+    <p class="lead-panel__title">Every resource has a journey. Our goal is to help it create the most value at every stage of that journey.</p>
+    <p class="lead-panel__body">When we reuse educational resources, we support learners, reduce waste, and build a more responsible community. When reuse is no longer possible, recycling ensures materials return to the system.</p>
+  </div>
+
+  <h2>Reuse and Recycling — Partners, Not Opposites</h2>
+  <p>Both reuse and recycling are important. The key is choosing the right first step.</p>
+  <div class="stage-row">
+    <div class="stage stage--green">
+      <span class="stage__icon"><Icon name="book" size={20} /></span>
+      <h3>1. Resource Exists</h3>
+      <p>A book or module is available after one learner has completed their journey.</p>
+    </div>
+    <div class="stage stage--cream">
+      <span class="stage__icon"><Icon name="users" size={20} /></span>
+      <h3>2. Helps a Learner</h3>
+      <p>If it can still teach, guide or support someone, let it move forward.</p>
+    </div>
+    <div class="stage stage--orange">
+      <span class="stage__icon"><Icon name="recycle" size={20} /></span>
+      <h3>3. Recycle Responsibly</h3>
+      <p>When it can no longer be used, recycling ensures materials are recovered and reused in new forms.</p>
+    </div>
+  </div>
+
+  <h2>Why Reuse First?</h2>
+  <div class="card-grid card-grid--5">
+    <IconTile icon="users" title="Supports learners">A book or module can make a real difference in academic journeys.</IconTile>
+    <IconTile icon="target" title="Reduces cost burden">It helps families save significantly on books and study material.</IconTile>
+    <IconTile icon="leaf" title="Saves resources" tone="orange">Extending the life of a book reduces demand for new production.</IconTile>
+    <IconTile icon="recycle" title="Reduces waste" tone="orange">Usable books should not become waste prematurely.</IconTile>
+    <IconTile icon="handshake" title="Builds a culture of care">Sharing and reusing strengthens community and responsibility.</IconTile>
+  </div>
+
+  <h2>What You Can Do</h2>
+  <div class="card-grid card-grid--4">
+    <IconTile icon="search" title="Check before you discard.">Ask: Can this book still help a learner?</IconTile>
+    <IconTile icon="box" title="Pass it forward through STROT.">Help the right resource reach the right learner at the right time.</IconTile>
+    <IconTile icon="shield" title="Keep books usable." tone="orange">Handle with care so they can continue to teach.</IconTile>
+    <IconTile icon="recycle" title="Recycle responsibly." tone="orange">When reuse is not possible, ensure it is recycled well.</IconTile>
+  </div>
+
+  <div class="callout-wrap">
+    <Callout icon="book">
+      A book has value as paper. It has greater value while it can still help someone learn.
+      Before a book becomes paper again, let it become someone's opportunity.
+    </Callout>
+  </div>
+
+  <div class="final-banner">
+    <h2>Let's build a cycle of learning, care and responsibility.</h2>
+    <p>Reuse when we can. Recycle when we must. Together, we can create a better journey for every resource.</p>
+    <div class="final-banner__actions">
+      <a href="/give-books" class="btn btn-primary">Offer Your Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request a Resource</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .lead-panel { background: var(--color-green-soft); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-5) 0 var(--space-6); }
+  .lead-panel__title { font-family: var(--font-display); font-size: var(--text-lg); color: var(--color-green-ink); margin-bottom: var(--space-2); }
+  .lead-panel__body { color: var(--color-ink-soft); margin: 0; max-width: none; }
+
+  .stage-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin: var(--space-5) 0 var(--space-6); }
+  @media (max-width: 700px) { .stage-row { grid-template-columns: 1fr; } }
+  .stage { border-radius: var(--radius-md); padding: var(--space-5); }
+  .stage--green { background: var(--color-green-soft); }
+  .stage--cream { background: var(--color-bg-alt); }
+  .stage--orange { background: var(--color-orange-soft); }
+  .stage__icon { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-bg-raised); margin-bottom: var(--space-3); }
+  .stage h3 { font-size: var(--text-md); margin-bottom: var(--space-2); }
+  .stage p { font-size: var(--text-sm); color: var(--color-ink-soft); margin: 0; }
+
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--5 { grid-template-columns: repeat(5, 1fr); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 960px) { .card-grid--5, .card-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--5, .card-grid--4 { grid-template-columns: 1fr; } }
+
+  .callout-wrap { margin: var(--space-6) 0; }
+
+  .final-banner { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: var(--space-7); margin-top: var(--space-7); }
+  .final-banner h2 { margin-bottom: var(--space-2); }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

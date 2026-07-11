@@ -1,0 +1,111 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import NumberedStep from "../../components/NumberedStep.astro";
+import Callout from "../../components/Callout.astro";
+import Icon from "../../components/Icon.astro";
+
+const passForward = [
+  "NCERT & curriculum books",
+  "Reference books (Physics, Chemistry, Maths, Biology)",
+  "JEE / MHT-CET / NEET / BITSAT preparation books",
+  "Coaching modules (complete sets)",
+  "Question banks & practice books",
+  "Mock tests & test papers",
+  "Other useful academic material",
+];
+const beforeChecklist = [
+  "Remove name labels, phone numbers and personal information.",
+  "Check that the content is complete and readable.",
+  "Mention the class, subject, exam and edition (if available).",
+  "Share a clear photo of the books.",
+  "Be honest about the condition.",
+];
+---
+
+<PostLayout
+  title="Before You Sell Old Study Material as Scrap, Ask These Five Questions"
+  description="A few minutes of thought can help your books create more value — for a learner, for the planet, and for the community."
+  date="16 June 2025"
+>
+  <div class="callout-wrap">
+    <Callout icon="bulb">
+      Not every book will be useful to someone else. But many are — if we look at the right
+      things. Use this simple checklist before you decide to sell your books and materials
+      as scrap.
+    </Callout>
+  </div>
+
+  <h2>Ask These Five Questions</h2>
+  <div class="card-grid card-grid--5">
+    <NumberedStep number={1} title="Is it current and relevant?">Is the book aligned with the latest syllabus? Resources from the last 2–3 years are usually more helpful.</NumberedStep>
+    <NumberedStep number={2} title="Is it complete and usable?">Are all pages there? Is the content readable? Complete books and modules are far more useful.</NumberedStep>
+    <NumberedStep number={3} title="Can it genuinely help another learner?">Would this book help someone in the same class, subject or exam preparation as you?</NumberedStep>
+    <NumberedStep number={4} title="Is the condition acceptable?">Normal use is okay. Books that are clean, legible and well-maintained have a higher chance of being reused.</NumberedStep>
+    <NumberedStep number={5} title="Could it make a real difference?">Think about the student who couldn't afford this book or find this material easily. Could this help them?</NumberedStep>
+  </div>
+
+  <div class="highlight-box">
+    <p class="highlight-box__label">If You Answered "Yes" to Two or More</p>
+    <p>Your book might still have another journey to complete. Instead of selling it as paper, consider passing it forward through STROT. It could become the exact resource another student needs.</p>
+  </div>
+
+  <h2>What Can Be Passed Forward?</h2>
+  <div class="tag-row">
+    {passForward.map((item) => (<span class="tag"><Icon name="book" size={14} /> {item}</span>))}
+  </div>
+
+  <div class="split">
+    <div class="card">
+      <h3>What to Do Before You Pass It Forward</h3>
+      <ul class="check-list">
+        {beforeChecklist.map((item) => (<li><Icon name="check" size={16} /> <span>{item}</span></li>))}
+      </ul>
+    </div>
+    <aside class="card remember">
+      <h3>Remember</h3>
+      <p class="remember__quote">
+        "A useful book has two lives. The first with you. The next with someone who needs
+        it. Before a book becomes paper again, let it become someone's opportunity."
+      </p>
+    </aside>
+  </div>
+
+  <div class="final-banner">
+    <h2>Small decision. Big impact.</h2>
+    <p>Your choice today can support another learner's goals tomorrow.</p>
+    <div class="final-banner__actions">
+      <a href="/give-books" class="btn btn-primary">Offer Your Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request a Resource</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .callout-wrap { margin: var(--space-5) 0 var(--space-6); }
+
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--5 { grid-template-columns: repeat(5, 1fr); }
+  @media (max-width: 960px) { .card-grid--5 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--5 { grid-template-columns: 1fr; } }
+
+  .highlight-box { background: var(--color-orange-soft); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-6) 0; }
+  .highlight-box__label { font-weight: 700; color: var(--color-orange-ink); margin-bottom: var(--space-2); }
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-6); }
+  .tag { display: inline-flex; align-items: center; gap: var(--space-2); background: var(--color-bg-alt); border: 1px solid var(--color-line); border-radius: var(--radius-pill); padding: 0.4rem 0.9rem; font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .tag :global(svg) { color: var(--color-green); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin: var(--space-6) 0; }
+  @media (max-width: 700px) { .split { grid-template-columns: 1fr; } }
+  .split h3 { margin-bottom: var(--space-3); }
+  .check-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+  .check-list li { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .check-list li :global(svg) { color: var(--color-green); flex: none; margin-top: 2px; }
+  .remember { background: var(--color-green-soft); }
+  .remember__quote { font-family: var(--font-display); font-style: italic; color: var(--color-green-ink); margin: 0; max-width: none; }
+
+  .final-banner { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: var(--space-7); margin-top: var(--space-7); }
+  .final-banner h2 { margin-bottom: var(--space-2); }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); }
+</style>

@@ -1,0 +1,100 @@
+---
+import PostLayout from "../../layouts/PostLayout.astro";
+import IconTile from "../../components/IconTile.astro";
+import Callout from "../../components/Callout.astro";
+import Icon from "../../components/Icon.astro";
+
+const helpfulLeft = [
+  "NCERT and standard textbooks",
+  "Reference books for concept clarity",
+  "JEE / MHT-CET / NEET / BITSAT preparation books",
+  "Complete coaching modules (PCM / PCB sets)",
+];
+const helpfulRight = [
+  "Question banks and practice books",
+  "Mock test series and test papers",
+  "Good quality notes (only if neat and helpful)",
+  "Recently used material (ideally from the last 2–3 years)",
+];
+const beforeChecklist = [
+  "Remove name labels, phone numbers and personal details.",
+  "Check if the content is complete and readable.",
+  "Photograph the books clearly.",
+  "Mention class, subject, exam and edition (if available).",
+  "Honest condition description helps the right match.",
+];
+---
+
+<PostLayout
+  title="Which Books and Coaching Materials Are Worth Passing Forward?"
+  description="A practical guide to help you identify resources that can truly help another learner."
+  date="30 May 2025"
+>
+  <div class="callout-wrap">
+    <Callout icon="book">
+      Quality over quantity. The goal is not to pass on more books. The goal is to pass on
+      the right books that can still make a difference.
+    </Callout>
+  </div>
+
+  <h2>What Makes a Resource Worth Passing Forward?</h2>
+  <div class="card-grid card-grid--3">
+    <IconTile icon="target" title="Relevant">It matches the class, subject, stream and examination for which it is useful.</IconTile>
+    <IconTile icon="clock" title="Current">It is aligned with the syllabus and not too old to be useful.</IconTile>
+    <IconTile icon="check" title="Complete">All volumes, parts or sets are available. Missing parts reduce usability.</IconTile>
+    <IconTile icon="shield" title="Usable Condition" tone="orange">Clean, readable and well-maintained material is easier for someone to use.</IconTile>
+    <IconTile icon="bulb" title="Educational Value" tone="orange">It genuinely helps build concepts, practice or exam preparation.</IconTile>
+    <IconTile icon="users" title="In Demand">Commonly requested material has a higher chance of reaching the right learner.</IconTile>
+  </div>
+
+  <h2>Types of Resources That Are Usually Most Helpful</h2>
+  <div class="two-col-list">
+    <ul class="check-list">{helpfulLeft.map((item) => (<li><Icon name="check" size={16} /> <span>{item}</span></li>))}</ul>
+    <ul class="check-list">{helpfulRight.map((item) => (<li><Icon name="check" size={16} /> <span>{item}</span></li>))}</ul>
+  </div>
+
+  <h2>Resources That Are Usually Difficult to Use</h2>
+  <div class="card-grid card-grid--3">
+    <IconTile icon="box" title="Severely damaged or incomplete books">Missing pages or broken bindings make material hard to use.</IconTile>
+    <IconTile icon="book" title="Heavily written, highlighted or unreadable text">Excessive marking can make content difficult to follow.</IconTile>
+    <IconTile icon="clock" title="Very outdated editions">Material with major syllabus changes may no longer be relevant.</IconTile>
+    <IconTile icon="shield" title="Photocopies or pirated material">Not legal to transfer or use — STROT only accepts lawfully owned originals.</IconTile>
+    <IconTile icon="box" title="Loose sheets without organisation">Unorganised material is hard for the next learner to use.</IconTile>
+    <IconTile icon="target" title="Irrelevant subjects or levels">Material outside STROT's current classes and exams is hard to match.</IconTile>
+  </div>
+
+  <h2>Before You Pass It Forward</h2>
+  <ul class="check-list check-list--wide">
+    {beforeChecklist.map((item) => (<li><Icon name="check" size={16} /> <span>{item}</span></li>))}
+  </ul>
+
+  <div class="final-banner">
+    <h2>Small effort from you. Big impact for someone.</h2>
+    <div class="final-banner__actions">
+      <a href="/give-books" class="btn btn-primary">Offer Your Books</a>
+      <a href="/request-books" class="btn btn-secondary">Request a Resource</a>
+    </div>
+  </div>
+</PostLayout>
+
+<style>
+  .card-grid { display: grid; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .card-grid--3 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid--3 { grid-template-columns: 1fr; } }
+
+  .callout-wrap { margin: var(--space-5) 0 var(--space-6); }
+
+  .two-col-list { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-6); margin: var(--space-5) 0 var(--space-6); }
+  @media (max-width: 560px) { .two-col-list { grid-template-columns: 1fr; } }
+
+  .check-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+  .check-list li { display: flex; align-items: flex-start; gap: var(--space-2); margin-bottom: var(--space-3); color: var(--color-ink-soft); font-size: var(--text-sm); }
+  .check-list li :global(svg) { color: var(--color-green); flex: none; margin-top: 2px; }
+  .check-list--wide { columns: 2; column-gap: var(--space-6); margin: var(--space-5) 0 var(--space-6); }
+  @media (max-width: 560px) { .check-list--wide { columns: 1; } }
+
+  .final-banner { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: var(--space-7); margin-top: var(--space-7); text-align: center; }
+  .final-banner h2 { margin-bottom: 0; }
+  .final-banner__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-5); justify-content: center; }
+</style>
