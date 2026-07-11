@@ -8,5 +8,15 @@
   // the D1/R2/Turnstile bindings from the architecture doc.
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Not yet functional — a static-assets-only Worker has no "main" script to
+  // read bindings at runtime. Becomes active once Phase 4 adds a Worker
+  // entry point for /api/* routes.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "strotindia-db",
+      "database_id": "5bd6d27f-cccb-4c1c-b530-8734611eaa4f"
+    }
+  ]
 }
