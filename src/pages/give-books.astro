@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqItem from "../components/FaqItem.astro";
-import FormComingSoon from "../components/FormComingSoon.astro";
+import {
+  CITIES,
+  OFFER_MATERIAL_TYPES,
+  CLASSES_EXAMS,
+  SUBJECTS,
+  QUANTITY_RANGES,
+  CONDITIONS,
+} from "../shared/formOptions";
 ---
 
 <BaseLayout
@@ -38,11 +45,124 @@ import FormComingSoon from "../components/FormComingSoon.astro";
 
   <section class="section">
     <div class="container">
-      <FormComingSoon
-        id="offer-form"
-        formName="Offer Books form"
-        bridgeText="email us your city, what you'd like to offer, and roughly how much, at"
-      />
+      <div id="offer-form" class="form-card card">
+        <p class="eyebrow">Offer Your Books</p>
+        <h2>Tell us what you're passing forward</h2>
+
+        <form id="offer-form-el" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="giver_name">Your Name</label>
+              <input type="text" id="giver_name" name="giver_name" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="mobile_number">Mobile Number</label>
+              <input type="tel" id="mobile_number" name="mobile_number" required maxlength="20" />
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <select id="city" name="city" required>
+                <option value="" disabled selected>Select city</option>
+                {CITIES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="locality">Area / Locality</label>
+              <input type="text" id="locality" name="locality" required maxlength="120" />
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>What would you like to offer?</legend>
+            <div class="check-grid">
+              {OFFER_MATERIAL_TYPES.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="material_types" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Relevant Class / Examination</legend>
+            <div class="check-grid">
+              {CLASSES_EXAMS.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="classes_exams" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Subjects</legend>
+            <div class="check-grid">
+              {SUBJECTS.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="subjects" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="quantity_range">Approximate Quantity</label>
+              <select id="quantity_range" name="quantity_range" required>
+                <option value="" disabled selected>Select quantity</option>
+                {QUANTITY_RANGES.map((q) => <option value={q}>{q}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="condition">Condition</label>
+              <select id="condition" name="condition" required>
+                <option value="" disabled selected>Select condition</option>
+                {CONDITIONS.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Brief Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" maxlength="2000" placeholder="E.g., JEE preparation modules for Classes 11 and 12, complete PCM set, 2024–26 batch."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="photos">Photos <span class="optional">(optional, up to 5, JPG/PNG/WEBP, 8MB each)</span></label>
+            <p class="field-hint photo-hint">
+              Please photograph only the books or study material. Remove name labels, phone
+              numbers, addresses, admit cards or other personal information from the frame.
+            </p>
+            <input type="file" id="photos" name="photos" accept="image/jpeg,image/png,image/webp" multiple />
+          </div>
+
+          <label class="check-option consent-option">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I agree that STROT may use these details to coordinate my offer and contact me
+              about it, in line with the <a href="/privacy-policy" target="_blank">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Offer Books</button>
+            <span class="form-status" id="offer-form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="offer-confirmation" class="confirmation" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h3>We've received your offer.</h3>
+          <p>
+            Your reference number is <strong id="offer-reference-number" class="reference-badge"></strong>.
+            We will review the details and try to identify a suitable match. If a relevant
+            requirement is available, STROT will contact you to coordinate the next step.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -85,4 +205,72 @@ import FormComingSoon from "../components/FormComingSoon.astro";
     color: var(--color-green-ink);
   }
   .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--color-line); }
+
+  .form-card { scroll-margin-top: 5rem; padding: var(--space-7); }
+  .form-card h2 { margin-bottom: var(--space-6); }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
+  @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: var(--space-5); }
+  .field legend { font-weight: 600; margin-bottom: var(--space-3); padding: 0; }
+  .field fieldset { border: none; padding: 0; margin: 0 0 var(--space-5); }
+  .optional { font-weight: 400; color: var(--color-ink-faint); font-size: var(--text-sm); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2) var(--space-4); }
+  @media (max-width: 560px) { .check-grid { grid-template-columns: 1fr; } }
+  .check-option { display: flex; align-items: flex-start; gap: var(--space-2); font-weight: 400; font-size: var(--text-sm); cursor: pointer; }
+  .check-option input { width: auto; min-height: auto; margin-top: 3px; flex: none; }
+
+  .photo-hint { margin-top: calc(-1 * var(--space-1)); margin-bottom: var(--space-3); }
+
+  .consent-option { margin: var(--space-6) 0; padding: var(--space-4); background: var(--color-bg-alt); border-radius: var(--radius-md); }
+
+  .form-actions { display: flex; align-items: center; gap: var(--space-4); }
+  .form-status { font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .form-status[data-state="error"] { color: var(--color-warn); }
+
+  .confirmation { text-align: center; padding: var(--space-6) 0; }
+  .confirmation h3 { margin-bottom: var(--space-3); }
+  .reference-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background: var(--color-green-soft);
+    color: var(--color-green-ink);
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
 </style>
+
+<script>
+  const form = document.getElementById("offer-form-el") as HTMLFormElement | null;
+  const statusEl = document.getElementById("offer-form-status");
+  const confirmationEl = document.getElementById("offer-confirmation");
+  const referenceEl = document.getElementById("offer-reference-number");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!statusEl) return;
+    statusEl.textContent = "Submitting…";
+    statusEl.removeAttribute("data-state");
+
+    const formData = new FormData(form);
+    try {
+      const res = await fetch("/api/offers", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        statusEl.textContent = data.error || "Something went wrong. Please check the form and try again.";
+        statusEl.setAttribute("data-state", "error");
+        return;
+      }
+      if (referenceEl) referenceEl.textContent = data.referenceNumber;
+      form.hidden = true;
+      statusEl.textContent = "";
+      confirmationEl?.removeAttribute("hidden");
+      confirmationEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      statusEl.textContent = "Network error — please check your connection and try again.";
+      statusEl.setAttribute("data-state", "error");
+    }
+  });
+</script>

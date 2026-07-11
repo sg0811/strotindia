@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqItem from "../components/FaqItem.astro";
-import FormComingSoon from "../components/FormComingSoon.astro";
+import {
+  CITIES,
+  CURRENT_CLASSES,
+  STREAMS,
+  PREPARING_FOR,
+  SUBJECTS,
+  REQUEST_MATERIAL_TYPES,
+} from "../shared/formOptions";
 ---
 
 <BaseLayout
@@ -33,11 +40,136 @@ import FormComingSoon from "../components/FormComingSoon.astro";
 
   <section class="section">
     <div class="container">
-      <FormComingSoon
-        id="request-form"
-        formName="Resource Request form"
-        bridgeText="email us your class, subjects, and what would genuinely help, at"
-      />
+      <div id="request-form" class="form-card card">
+        <p class="eyebrow">Request Books</p>
+        <h2>Tell us what would genuinely help</h2>
+
+        <form id="request-form-el" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="student_name">Student Name</label>
+              <input type="text" id="student_name" name="student_name" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="mobile_number">Mobile Number</label>
+              <input type="tel" id="mobile_number" name="mobile_number" required maxlength="20" />
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <select id="city" name="city" required>
+                <option value="" disabled selected>Select city</option>
+                {CITIES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="locality">Area / Locality</label>
+              <input type="text" id="locality" name="locality" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="school_name">School / Junior College</label>
+              <input type="text" id="school_name" name="school_name" required maxlength="160" />
+            </div>
+            <div class="field">
+              <label for="current_class">Current Class</label>
+              <select id="current_class" name="current_class" required>
+                <option value="" disabled selected>Select class</option>
+                {CURRENT_CLASSES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="stream">Stream <span class="optional">(if applicable)</span></label>
+              <select id="stream" name="stream">
+                <option value="" selected>Select stream</option>
+                {STREAMS.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Preparing For</legend>
+            <div class="check-grid">
+              {PREPARING_FOR.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="preparing_for" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Subjects Needed</legend>
+            <div class="check-grid">
+              {SUBJECTS.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="subjects" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Material Needed</legend>
+            <div class="check-grid">
+              {REQUEST_MATERIAL_TYPES.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="material_types" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="specific_requirement">Specific Requirement <span class="optional">(optional, but strongly encouraged)</span></label>
+            <textarea id="specific_requirement" name="specific_requirement" maxlength="2000" placeholder="E.g., Class 12 PCM student preparing for MHT-CET, looking for Physics question banks and Mathematics practice material."></textarea>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="teacher_name">Teacher / School Coordinator Name <span class="optional">(optional)</span></label>
+              <input type="text" id="teacher_name" name="teacher_name" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="teacher_contact">Teacher / School Coordinator Contact <span class="optional">(optional)</span></label>
+              <input type="tel" id="teacher_contact" name="teacher_contact" maxlength="20" />
+            </div>
+            <div class="field">
+              <label for="guardian_name">Parent / Guardian Name <span class="optional">(if under 18 and applying independently)</span></label>
+              <input type="text" id="guardian_name" name="guardian_name" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="guardian_contact">Parent / Guardian Contact <span class="optional">(optional)</span></label>
+              <input type="tel" id="guardian_contact" name="guardian_contact" maxlength="20" />
+            </div>
+          </div>
+
+          <label class="check-option consent-option">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I agree that STROT may use these details to review and try to match my request,
+              and to contact me about it, in line with the
+              <a href="/privacy-policy" target="_blank">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-secondary">Request Books</button>
+            <span class="form-status" id="request-form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="request-confirmation" class="confirmation" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h3>We've received your request.</h3>
+          <p>
+            Your reference number is <strong id="request-reference-number" class="reference-badge"></strong>.
+            We'll review it, verify details if needed, and search for a suitable match. We'll
+            contact you if something relevant becomes available.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -80,4 +212,70 @@ import FormComingSoon from "../components/FormComingSoon.astro";
     color: var(--color-ink-soft);
   }
   .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--color-line); }
+
+  .form-card { scroll-margin-top: 5rem; padding: var(--space-7); }
+  .form-card h2 { margin-bottom: var(--space-6); }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
+  @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: var(--space-5); }
+  .field legend { font-weight: 600; margin-bottom: var(--space-3); padding: 0; }
+  .field fieldset { border: none; padding: 0; margin: 0 0 var(--space-5); }
+  .optional { font-weight: 400; color: var(--color-ink-faint); font-size: var(--text-sm); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2) var(--space-4); }
+  @media (max-width: 560px) { .check-grid { grid-template-columns: 1fr; } }
+  .check-option { display: flex; align-items: flex-start; gap: var(--space-2); font-weight: 400; font-size: var(--text-sm); cursor: pointer; }
+  .check-option input { width: auto; min-height: auto; margin-top: 3px; flex: none; }
+
+  .consent-option { margin: var(--space-6) 0; padding: var(--space-4); background: var(--color-bg-alt); border-radius: var(--radius-md); }
+
+  .form-actions { display: flex; align-items: center; gap: var(--space-4); }
+  .form-status { font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .form-status[data-state="error"] { color: var(--color-warn); }
+
+  .confirmation { text-align: center; padding: var(--space-6) 0; }
+  .confirmation h3 { margin-bottom: var(--space-3); }
+  .reference-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-ink);
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
 </style>
+
+<script>
+  const form = document.getElementById("request-form-el") as HTMLFormElement | null;
+  const statusEl = document.getElementById("request-form-status");
+  const confirmationEl = document.getElementById("request-confirmation");
+  const referenceEl = document.getElementById("request-reference-number");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!statusEl) return;
+    statusEl.textContent = "Submitting…";
+    statusEl.removeAttribute("data-state");
+
+    const formData = new FormData(form);
+    try {
+      const res = await fetch("/api/requests", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        statusEl.textContent = data.error || "Something went wrong. Please check the form and try again.";
+        statusEl.setAttribute("data-state", "error");
+        return;
+      }
+      if (referenceEl) referenceEl.textContent = data.referenceNumber;
+      form.hidden = true;
+      statusEl.textContent = "";
+      confirmationEl?.removeAttribute("hidden");
+      confirmationEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      statusEl.textContent = "Network error — please check your connection and try again.";
+      statusEl.setAttribute("data-state", "error");
+    }
+  });
+</script>

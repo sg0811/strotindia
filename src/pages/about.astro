@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import StatCard from "../components/StatCard.astro";
 import IconTile from "../components/IconTile.astro";
-import FormComingSoon from "../components/FormComingSoon.astro";
+import { CITIES, VOLUNTEER_CONTRIBUTION_AREAS, VOLUNTEER_AVAILABILITY } from "../shared/formOptions";
 ---
 
 <BaseLayout
@@ -190,11 +190,81 @@ import FormComingSoon from "../components/FormComingSoon.astro";
       <p class="field-hint">No résumé needed for the pilot.</p>
     </div>
     <div class="container">
-      <FormComingSoon
-        id="volunteer-form"
-        formName="Join Hands form"
-        bridgeText="tell us your city and how you'd like to help at"
-      />
+      <div id="volunteer-form" class="form-card card">
+        <p class="eyebrow">Join Hands</p>
+        <h2>Tell us how you'd like to help</h2>
+
+        <form id="volunteer-form-el" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="mobile_number">Mobile Number</label>
+              <input type="tel" id="mobile_number" name="mobile_number" required maxlength="20" />
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <select id="city" name="city" required>
+                <option value="" disabled selected>Select city</option>
+                {CITIES.map((c) => <option value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div class="field">
+              <label for="locality">Area / Locality</label>
+              <input type="text" id="locality" name="locality" required maxlength="120" />
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>How would you like to contribute?</legend>
+            <div class="check-grid">
+              {VOLUNTEER_CONTRIBUTION_AREAS.map((opt) => (
+                <label class="check-option">
+                  <input type="checkbox" name="contribution_areas" value={opt} />
+                  <span>{opt}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="availability">Approximate Availability</label>
+            <select id="availability" name="availability" required>
+              <option value="" disabled selected>Select availability</option>
+              {VOLUNTEER_AVAILABILITY.map((a) => <option value={a}>{a}</option>)}
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="note">Short Note <span class="optional">(optional)</span></label>
+            <textarea id="note" name="note" maxlength="2000"></textarea>
+          </div>
+
+          <label class="check-option consent-option">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I agree that STROT may use these details to contact me about volunteering
+              opportunities, in line with the <a href="/privacy-policy" target="_blank">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Join Hands with STROT</button>
+            <span class="form-status" id="volunteer-form-status" role="status" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <div id="volunteer-confirmation" class="confirmation" hidden>
+          <p class="eyebrow">Thank you</p>
+          <h3>We've received your interest.</h3>
+          <p>
+            Your reference number is <strong id="volunteer-reference-number" class="reference-badge"></strong>.
+            We'll reach out when there's relevant activity that matches your interest.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -209,6 +279,28 @@ import FormComingSoon from "../components/FormComingSoon.astro";
       </p>
       <p>Initial pilot: Pune and Pimpri-Chinchwad.</p>
       <p class="field-hint">STROT is currently a community-based educational resource-sharing initiative.</p>
+    </div>
+    <div class="container">
+      <p class="eyebrow prose">Scan to Connect</p>
+      <div class="qr-grid">
+        <a href="/qr/support.png" download class="qr-card">
+          <img src="/qr/support.png" alt="QR code linking to STROT contact page" width="140" height="140" />
+          <span>Contact Us</span>
+        </a>
+        <a href="/qr/give-books.png" download class="qr-card">
+          <img src="/qr/give-books.png" alt="QR code linking to the Give Books page" width="140" height="140" />
+          <span>Give Books</span>
+        </a>
+        <a href="/qr/request-books.png" download class="qr-card">
+          <img src="/qr/request-books.png" alt="QR code linking to the Request Books page" width="140" height="140" />
+          <span>Request Books</span>
+        </a>
+        <a href="/qr/schools.png" download class="qr-card">
+          <img src="/qr/schools.png" alt="QR code linking to the Schools partnership page" width="140" height="140" />
+          <span>For Schools</span>
+        </a>
+      </div>
+      <p class="prose field-hint">Tap a code to download — handy for flyers, posters, or a school notice board.</p>
     </div>
   </section>
 </BaseLayout>
@@ -238,4 +330,89 @@ import FormComingSoon from "../components/FormComingSoon.astro";
   }
   @media (max-width: 700px) { .contribution-list { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 460px) { .contribution-list { grid-template-columns: 1fr; } }
+
+  .form-card { scroll-margin-top: 5rem; padding: var(--space-7); margin-top: var(--space-6); }
+  .form-card h2 { margin-bottom: var(--space-6); }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-bottom: var(--space-5); }
+  @media (max-width: 640px) { .field-grid { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: var(--space-5); }
+  .field legend { font-weight: 600; margin-bottom: var(--space-3); padding: 0; }
+  .field fieldset { border: none; padding: 0; margin: 0 0 var(--space-5); }
+  .optional { font-weight: 400; color: var(--color-ink-faint); font-size: var(--text-sm); }
+
+  .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2) var(--space-4); }
+  @media (max-width: 560px) { .check-grid { grid-template-columns: 1fr; } }
+  .check-option { display: flex; align-items: flex-start; gap: var(--space-2); font-weight: 400; font-size: var(--text-sm); cursor: pointer; }
+  .check-option input { width: auto; min-height: auto; margin-top: 3px; flex: none; }
+
+  .consent-option { margin: var(--space-6) 0; padding: var(--space-4); background: var(--color-bg-alt); border-radius: var(--radius-md); }
+
+  .form-actions { display: flex; align-items: center; gap: var(--space-4); }
+  .form-status { font-size: var(--text-sm); color: var(--color-ink-soft); }
+  .form-status[data-state="error"] { color: var(--color-warn); }
+
+  .confirmation { text-align: center; padding: var(--space-6) 0; }
+  .confirmation h3 { margin-bottom: var(--space-3); }
+  .reference-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background: var(--color-green-soft);
+    color: var(--color-green-ink);
+    padding: 0.2rem 0.7rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .qr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-5); margin-top: var(--space-5); max-width: 40rem; }
+  @media (max-width: 560px) { .qr-grid { grid-template-columns: repeat(2, 1fr); } }
+  .qr-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: var(--color-ink-soft);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    padding: var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    transition: border-color 0.15s ease;
+  }
+  .qr-card:hover { border-color: var(--color-green); color: var(--color-green); }
+  .qr-card img { border-radius: var(--radius-sm); }
 </style>
+
+<script>
+  const form = document.getElementById("volunteer-form-el") as HTMLFormElement | null;
+  const statusEl = document.getElementById("volunteer-form-status");
+  const confirmationEl = document.getElementById("volunteer-confirmation");
+  const referenceEl = document.getElementById("volunteer-reference-number");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!statusEl) return;
+    statusEl.textContent = "Submitting…";
+    statusEl.removeAttribute("data-state");
+
+    const formData = new FormData(form);
+    try {
+      const res = await fetch("/api/volunteers", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        statusEl.textContent = data.error || "Something went wrong. Please check the form and try again.";
+        statusEl.setAttribute("data-state", "error");
+        return;
+      }
+      if (referenceEl) referenceEl.textContent = data.referenceNumber;
+      form.hidden = true;
+      statusEl.textContent = "";
+      confirmationEl?.removeAttribute("hidden");
+      confirmationEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      statusEl.textContent = "Network error — please check your connection and try again.";
+      statusEl.setAttribute("data-state", "error");
+    }
+  });
+</script>

@@ -29,21 +29,22 @@ const strotSteps = [
   description="STROT connects useful academic books and learning resources with students who need them — through thoughtful matching, not indiscriminate collection."
 >
   <!-- B: Hero -->
-  <section class="section hero">
-    <div class="container hero__inner">
-      <div class="hero__brand">
-        <LogoMark size={44} />
-        <p class="eyebrow hero__eyebrow">STROT · From Sources to Resources</p>
+  <section class="hero-band">
+    <img src="/images/logo-icon-transparent.png" alt="" class="hero-band__watermark" aria-hidden="true" />
+    <div class="container hero-band__inner">
+      <div class="hero-band__brand">
+        <LogoMark size={40} />
+        <p class="hero-band__eyebrow">STROT &middot; From Sources to Resources</p>
       </div>
-      <h1>The book you no longer need may be exactly what another learner is looking for.</h1>
-      <p class="prose hero__lede">
+      <h1 class="hero-band__title">The book you no longer need may be exactly what another learner is looking for.</h1>
+      <p class="hero-band__lede">
         STROT connects useful academic books and learning resources with students who need
         them — through thoughtful matching, not indiscriminate collection.
       </p>
-      <div class="hero__actions">
-        <a href="/give-books" class="btn btn-primary">Offer Books</a>
+      <div class="hero-band__actions">
+        <a href="/give-books" class="btn btn-invert">Offer Books</a>
         <a href="/request-books" class="btn btn-secondary">Request Books</a>
-        <a href="/schools" class="btn btn-tertiary">I'm a School or Teacher</a>
+        <a href="/schools" class="btn btn-outline-invert">I'm a School or Teacher</a>
       </div>
     </div>
   </section>
@@ -88,7 +89,7 @@ const strotSteps = [
         </StatCard>
         <StatCard
           icon="box"
-          title="Books &amp; stationery are a real burden"
+          title="Books & stationery are a real burden"
           sourceHref="https://timesofindia.indiatimes.com/education/news/how-much-do-indian-parents-spend-on-school-education-heres-what-the-nss-2025-survey-shows/articleshow/123579149.cms"
           sourceLabel="NSS 2025 survey analysis"
         >
@@ -179,7 +180,7 @@ const strotSteps = [
           Tell us the class, subject, examination and type of material that would genuinely
           help.
         </PathwayCard>
-        <PathwayCard icon="cap" title="Schools &amp; Teachers" ctaLabel="Partner with STROT" ctaHref="/schools">
+        <PathwayCard icon="cap" title="Schools & Teachers" ctaLabel="Partner with STROT" ctaHref="/schools">
           Help identify genuine student requirements and support meaningful resource matches.
         </PathwayCard>
       </div>
@@ -234,7 +235,7 @@ const strotSteps = [
         whether a particular resource would genuinely help.
       </p>
       <p>Schools can nominate a coordinator, identify specific requirements, help students submit requests, provide lightweight validation, support handover coordination, and provide simple feedback.</p>
-      <div class="hero__actions">
+      <div class="button-row">
         <a href="/schools" class="btn btn-primary">Partner with STROT</a>
         <a href="/schools" class="btn btn-tertiary">Request Resources for Students</a>
       </div>
@@ -275,26 +276,70 @@ const strotSteps = [
   </section>
 
   <!-- M: Final CTA -->
-  <section class="section final-cta">
-    <div class="container prose final-cta__inner">
-      <h2>Your journey with a resource may be complete. Its journey may not be.</h2>
-      <div class="hero__actions final-cta__actions">
-        <a href="/give-books" class="btn btn-primary">Offer Books</a>
+  <section class="final-cta">
+    <img src="/images/logo-icon-transparent.png" alt="" class="final-cta__watermark" aria-hidden="true" />
+    <div class="container final-cta__inner">
+      <h2 class="final-cta__title">Your journey with a resource may be complete. Its journey may not be.</h2>
+      <div class="final-cta__actions">
+        <a href="/give-books" class="btn btn-invert">Offer Books</a>
         <a href="/request-books" class="btn btn-secondary">Request Books</a>
-        <a href="/schools" class="btn btn-tertiary">Partner with STROT</a>
+        <a href="/schools" class="btn btn-outline-invert">Partner with STROT</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero { padding-top: var(--space-9); padding-bottom: var(--space-9); }
-  .hero__inner { max-width: 46rem; }
-  .hero__brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem; }
-  .hero__eyebrow { margin: 0; }
-  .hero h1 { font-size: var(--text-3xl); margin-bottom: var(--space-5); }
-  .hero__lede { font-size: var(--text-md); color: var(--color-ink-soft); }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .hero-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #0A5636 0%, #0C3F28 60%, #082E1D 100%);
+    padding: var(--space-9) 0 calc(var(--space-9) + var(--space-4));
+  }
+  .hero-band__watermark {
+    position: absolute;
+    top: 50%;
+    right: -8%;
+    transform: translateY(-50%);
+    width: 46rem;
+    max-width: 60vw;
+    opacity: 0.1;
+    filter: brightness(1.6);
+    pointer-events: none;
+  }
+  .hero-band__inner { position: relative; z-index: 1; max-width: 42rem; }
+  .hero-band__brand { display: flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-5); }
+  .hero-band__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #BFE8D2;
+    margin: 0;
+  }
+  .hero-band__title {
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.08;
+    color: #FFFFFF;
+    margin-bottom: var(--space-5);
+  }
+  .hero-band__lede {
+    font-size: var(--text-md);
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 38rem;
+    margin-bottom: var(--space-6);
+  }
+  .hero-band__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .button-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  .btn-invert { background: #FFFFFF; color: var(--color-green-ink); }
+  .btn-invert:hover { background: #E1F2E8; color: var(--color-green-ink); }
+  .btn-outline-invert { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.45); }
+  .btn-outline-invert:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+
+  @media (max-width: 640px) {
+    .hero-band__watermark { max-width: 90vw; opacity: 0.08; }
+  }
 
   .card-grid { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
   .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
@@ -313,7 +358,25 @@ const strotSteps = [
 
   .flows { margin: var(--space-6) 0; }
 
-  .final-cta { background: var(--color-bg-alt); text-align: center; }
-  .final-cta__inner { max-width: 40rem; margin: 0 auto; }
-  .final-cta__actions { justify-content: center; }
+  .final-cta {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: linear-gradient(155deg, #0A5636 0%, #0C3F28 60%, #082E1D 100%);
+    padding: var(--space-8) 0;
+  }
+  .final-cta__watermark {
+    position: absolute;
+    top: 50%;
+    left: -10%;
+    transform: translateY(-50%);
+    width: 30rem;
+    max-width: 55vw;
+    opacity: 0.1;
+    filter: brightness(1.6);
+    pointer-events: none;
+  }
+  .final-cta__inner { position: relative; z-index: 1; max-width: 40rem; margin: 0 auto; }
+  .final-cta__title { color: #FFFFFF; margin-bottom: 0; }
+  .final-cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; margin-top: var(--space-6); }
 </style>
