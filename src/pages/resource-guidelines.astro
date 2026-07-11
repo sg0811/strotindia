@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import IconTile from "../components/IconTile.astro";
 ---
 
 <BaseLayout
@@ -10,11 +11,75 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="container prose">
       <p class="eyebrow">Legal</p>
       <h1>Resource Guidelines</h1>
+      <p>
+        These guidelines explain what STROT accepts, what condition standard we ask for, and
+        the legal boundary around copyrighted material. If you're not sure whether something
+        qualifies, offer it anyway with an honest description — we'll let you know.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <p class="eyebrow prose">What We Accept</p>
+      <div class="card-grid card-grid--5">
+        <IconTile icon="book" title="School Books">Classes 9–12 curriculum and NCERT material.</IconTile>
+        <IconTile icon="bulb" title="Reference Books">Physics, Chemistry, Mathematics, Biology and relevant academic reference material.</IconTile>
+        <IconTile icon="target" title="Entrance Preparation">JEE Main, JEE Advanced, MHT-CET, NEET, BITSAT and similar preparation resources.</IconTile>
+        <IconTile icon="cap" title="Coaching Material">Original, lawfully owned physical coaching modules that the owner is entitled to transfer.</IconTile>
+        <IconTile icon="check" title="Practice Material">Question banks, practice books, mock tests and useful test-preparation material.</IconTile>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Condition standard</h2>
+      <p>Resources should be:</p>
+      <ul>
+        <li><strong>Usable</strong> — readable, with all pages and volumes present.</li>
+        <li><strong>Reasonably current</strong> — aligned with a recent syllabus; very outdated editions are usually hard to match.</li>
+        <li><strong>Sufficiently complete</strong> — a full set (e.g. all subjects in a coaching module) is more useful than a partial one, though partial sets can still help.</li>
+        <li><strong>Educationally relevant</strong> — within our current categories (see above).</li>
+        <li><strong>Lawfully transferable</strong> — see below.</li>
+      </ul>
+      <p>Notes, highlighting, and reasonable wear are fine — a book that's been well used for studying is often exactly what the next learner needs.</p>
+
+      <h2>The copyright boundary</h2>
+      <p>
+        STROT only accepts and passes forward original, lawfully owned physical material. We
+        do not accept, digitise, reproduce, or distribute photocopies or pirated copies of
+        copyrighted books or modules, and we do not scan or copy books ourselves under any
+        circumstance. If you're offering coaching material, please confirm you're the
+        original, lawful owner and entitled to give it away.
+      </p>
+
+      <h2>Photo guidance</h2>
+      <p>
+        If you're offering resources, a clear photo helps a lot. Please photograph only the
+        books or material themselves, and remove any name labels, phone numbers, addresses,
+        admit cards, or other personal information from the frame before photographing.
+      </p>
+
+      <h2>What doesn't fit well</h2>
+      <ul>
+        <li>Severely damaged or incomplete sets</li>
+        <li>Heavily written-on or unreadable material</li>
+        <li>Editions with major, superseded syllabus changes</li>
+        <li>Photocopied or pirated material of any kind</li>
+        <li>Loose, unorganised sheets without clear labelling</li>
+        <li>Subjects or class levels outside our current categories</li>
+      </ul>
       <p class="field-hint">
-        Phase 1 shell. Full guidelines — accepted categories, condition standards, the
-        copyright/lawful-transfer boundary, and photo guidance (§ Section H) — are written in
-        Phase 9.
+        This isn't an exhaustive rejection list — if you're unsure, describe it honestly on
+        the offer form and we'll assess it.
       </p>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .card-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
+  @media (max-width: 960px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .card-grid { grid-template-columns: 1fr; } }
+</style>
