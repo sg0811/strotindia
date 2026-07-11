@@ -4,9 +4,6 @@ import LogoMark from "./LogoMark.astro";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/give-books", label: "Give Books" },
-  { href: "/request-books", label: "Request Books" },
-  { href: "/schools", label: "For Schools" },
   { href: "/about", label: "About" },
   { href: "/about#contact", label: "Contact" },
 ];
@@ -31,6 +28,7 @@ const navLinks = [
     </nav>
 
     <div class="header-actions">
+      <a href="/schools" class="btn btn-tertiary btn-sm">For Schools</a>
       <a href="/give-books" class="btn btn-primary btn-sm">Give Books</a>
       <a href="/request-books" class="btn btn-secondary btn-sm">Request Books</a>
       <button
@@ -55,6 +53,7 @@ const navLinks = [
     <div class="mobile-nav__actions">
       <a href="/give-books" class="btn btn-primary">Give Books</a>
       <a href="/request-books" class="btn btn-secondary">Request Books</a>
+      <a href="/schools" class="btn btn-tertiary">For Schools</a>
     </div>
   </div>
 </header>
@@ -172,8 +171,8 @@ const navLinks = [
     gap: var(--space-3);
   }
   .mobile-nav a { text-decoration: none; color: var(--color-ink); font-weight: 500; }
-  .mobile-nav__actions { display: flex; gap: var(--space-3); }
-  .mobile-nav__actions .btn { flex: 1; }
+  .mobile-nav__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .mobile-nav__actions .btn { flex: 1; min-width: 8rem; }
 
   @media (max-width: 1260px) {
     .primary-nav { display: none; }
