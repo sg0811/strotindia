@@ -5,4 +5,5 @@ export interface Env {
   RESOURCE_IMAGES: R2Bucket;
   ASSETS: Fetcher;
   ADMIN_SESSION_SECRET: string;
+  RESEND_API_KEY: string;
 }

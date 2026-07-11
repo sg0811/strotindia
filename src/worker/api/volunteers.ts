@@ -11,6 +11,7 @@ import {
   ValidationError,
 } from "../lib/validate";
 import { CITIES, VOLUNTEER_CONTRIBUTION_AREAS, VOLUNTEER_AVAILABILITY, CONSENT_TEXT_VERSION } from "../../shared/formOptions";
+import { notifyAdminOfSubmission } from "../lib/email";
 
 export async function handleCreateVolunteer(request: Request, env: Env): Promise<Response> {
   let form: FormData;
@@ -71,6 +72,11 @@ export async function handleCreateVolunteer(request: Request, env: Env): Promise
     )
       .bind(volunteerId)
       .run();
+
+    await notifyAdminOfSubmission(env, "volunteer", referenceNumber, [
+      `${name} · ${mobileNumber} · ${city}, ${locality}`,
+      `${contributionAreas.join(", ")} — ${availability}`,
+    ]);
 
     return jsonResponse({ ok: true, referenceNumber });
   } catch (err) {

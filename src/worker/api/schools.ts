@@ -11,6 +11,7 @@ import {
   ValidationError,
 } from "../lib/validate";
 import { CITIES, SCHOOL_PARTICIPATION_TYPES, CONSENT_TEXT_VERSION } from "../../shared/formOptions";
+import { notifyAdminOfSubmission } from "../lib/email";
 
 export async function handleCreateSchool(request: Request, env: Env): Promise<Response> {
   let form: FormData;
@@ -88,6 +89,12 @@ export async function handleCreateSchool(request: Request, env: Env): Promise<Re
     )
       .bind(schoolId)
       .run();
+
+    await notifyAdminOfSubmission(env, "school", referenceNumber, [
+      `${schoolName} · ${city}, ${locality}`,
+      `Coordinator: ${coordinatorName} · ${mobileNumber}`,
+      participationTypes.join(", "),
+    ]);
 
     return jsonResponse({ ok: true, referenceNumber });
   } catch (err) {

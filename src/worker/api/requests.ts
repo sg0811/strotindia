@@ -10,6 +10,7 @@ import {
   requireString,
   ValidationError,
 } from "../lib/validate";
+import { notifyAdminOfSubmission } from "../lib/email";
 import {
   CITIES,
   CURRENT_CLASSES,
@@ -119,6 +120,12 @@ export async function handleCreateRequest(request: Request, env: Env): Promise<R
     )
       .bind(requestId)
       .run();
+
+    await notifyAdminOfSubmission(env, "request", referenceNumber, [
+      `${studentName} · ${mobileNumber} · ${city}, ${locality}`,
+      `${schoolName} · ${currentClass}${streamValue ? " " + streamValue : ""}`,
+      `${preparingFor.join(", ")}${subjects.length ? " — " + subjects.join(", ") : ""}`,
+    ]);
 
     return jsonResponse({ ok: true, referenceNumber });
   } catch (err) {

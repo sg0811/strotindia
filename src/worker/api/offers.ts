@@ -11,6 +11,7 @@ import {
   ValidationError,
 } from "../lib/validate";
 import { collectAndUploadPhotos, ImageError } from "../lib/images";
+import { notifyAdminOfSubmission } from "../lib/email";
 import {
   CITIES,
   CLASSES_EXAMS,
@@ -110,6 +111,11 @@ export async function handleCreateOffer(request: Request, env: Env): Promise<Res
     )
       .bind(offerId)
       .run();
+
+    await notifyAdminOfSubmission(env, "offer", referenceNumber, [
+      `${giverName} · ${mobileNumber} · ${city}, ${locality}`,
+      `${materialTypes.join(", ")}${classesExams.length ? " — " + classesExams.join(", ") : ""}`,
+    ]);
 
     return jsonResponse({ ok: true, referenceNumber, photosUploaded: uploadedCount });
   } catch (err) {
