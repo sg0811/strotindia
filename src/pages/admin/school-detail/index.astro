@@ -80,18 +80,48 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                 <h2>Outreach</h2>
                 <p style="font-size:var(--text-sm);color:var(--color-ink-soft);margin-bottom:var(--space-4);">
                   Sends a briefing email with the school partnership form link, the student request
-                  form link, and a printable brochure (with both QR codes) attached.
+                  form link, and printable brochures (English, Hindi, Marathi) attached.
                 </p>
-                ${
-                  s.email
-                    ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
-                    : `<p class="admin-error" style="color:var(--color-ink-faint);">No email on file for this school — nothing to send to.</p>`
-                }
+                <div class="field">
+                  <label for="school-email">School email</label>
+                  <input type="email" id="school-email" value="${escapeHtml(s.email || "")}" placeholder="coordinator@school.edu" />
+                </div>
+                <button type="button" class="btn btn-tertiary btn-sm" id="save-email">Save Email</button>
+                <p id="email-msg" class="admin-error" hidden></p>
+                <div style="margin-top:var(--space-4);">
+                  ${
+                    s.email
+                      ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
+                      : `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Add an email above to enable sending.</p>`
+                  }
+                </div>
                 <p id="outreach-msg" class="admin-error" hidden></p>
               </div>
             </div>
           </div>
         `;
+
+        document.getElementById("save-email")?.addEventListener("click", async (e) => {
+          const btn = e.target as HTMLButtonElement;
+          const msg = document.getElementById("email-msg")!;
+          const email = (document.getElementById("school-email") as HTMLInputElement).value;
+          msg.hidden = true;
+          btn.disabled = true;
+          const original = btn.textContent;
+          btn.textContent = "Saving…";
+          try {
+            await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}`, {
+              method: "PATCH",
+              body: JSON.stringify({ email }),
+            });
+            await load();
+          } catch (err: any) {
+            msg.textContent = err.message || "Failed to save email.";
+            msg.hidden = false;
+            btn.disabled = false;
+            btn.textContent = original;
+          }
+        });
 
         document.getElementById("send-outreach")?.addEventListener("click", async (e) => {
           const btn = e.target as HTMLButtonElement;

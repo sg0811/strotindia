@@ -29,8 +29,10 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
     if (!school) throw new ValidationError("School not found");
     if (!school.email) throw new ValidationError("This school has no email on file — nothing to send to");
 
-    const [brochurePdf, schoolsQr, requestQr] = await Promise.all([
-      fetchAssetAsBase64(env, "/brochure/strot-school-brochure.pdf"),
+    const [brochureEn, brochureHi, brochureMr, schoolsQr, requestQr] = await Promise.all([
+      fetchAssetAsBase64(env, "/brochure/strot-school-brochure-en.pdf"),
+      fetchAssetAsBase64(env, "/brochure/strot-school-brochure-hi.pdf"),
+      fetchAssetAsBase64(env, "/brochure/strot-school-brochure-mr.pdf"),
       fetchAssetAsBase64(env, "/qr/schools.png"),
       fetchAssetAsBase64(env, "/qr/request-books.png"),
     ]);
@@ -60,9 +62,13 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
           <a href="${requestFormUrl}" style="background:#1FA855;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;display:inline-block;">Request Resources for Students</a>
         </div>
         <p style="color:#4E5F59;line-height:1.6;">
-          A printable brochure is attached, with QR codes linking directly to both forms — once you've
-          identified a coordinator, please add their name and contact to the brochure and share it on your
-          notice board and WhatsApp groups.
+          A printable brochure is attached in English, Hindi and Marathi, with QR codes linking directly
+          to both forms — once you've identified a coordinator, please add their name and contact to the
+          brochure and share it on your notice board and WhatsApp groups.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;background:#E1F2E8;padding:14px 18px;border-radius:10px;">
+          Once you know which students need which resources, just let us know — we'll arrange a slot to
+          hand over the books directly to them.
         </p>
         <p style="color:#4E5F59;line-height:1.6;margin-top:24px;">
           Questions? Just reply to this email, or reach us on WhatsApp at
@@ -77,7 +83,9 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
       subject: `Partner with STROT — help students at ${school.school_name} access learning resources`,
       html,
       attachments: [
-        { filename: "STROT-School-Brochure.pdf", content: brochurePdf },
+        { filename: "STROT-School-Brochure-English.pdf", content: brochureEn },
+        { filename: "STROT-School-Brochure-Hindi.pdf", content: brochureHi },
+        { filename: "STROT-School-Brochure-Marathi.pdf", content: brochureMr },
         { filename: "STROT-Register-School-QR.png", content: schoolsQr },
         { filename: "STROT-Request-Resources-QR.png", content: requestQr },
       ],

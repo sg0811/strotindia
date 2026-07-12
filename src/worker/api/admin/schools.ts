@@ -73,7 +73,7 @@ export async function handleUpdateSchool(request: Request, env: Env, ref: string
   const session = await requireAdmin(request, env.ADMIN_SESSION_SECRET);
   if (session instanceof Response) return session;
 
-  let body: { status?: string; note?: string };
+  let body: { status?: string; note?: string; email?: string };
   try {
     body = await request.json();
   } catch {
@@ -95,6 +95,12 @@ export async function handleUpdateSchool(request: Request, env: Env, ref: string
       )
         .bind(school.id, school.status, body.status, session.adminId, body.note ?? null)
         .run();
+    }
+
+    if (body.email !== undefined) {
+      const email = body.email.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ValidationError("Invalid email address");
+      await env.DB.prepare(`UPDATE school_partners SET email = ? WHERE id = ?;`).bind(email || null, school.id).run();
     }
 
     return jsonResponse({ ok: true });
