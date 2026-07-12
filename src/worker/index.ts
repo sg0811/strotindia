@@ -6,7 +6,7 @@ import { handleCreateVolunteer } from "./api/volunteers";
 import { handleAdminLogin, handleAdminLogout, handleAdminMe } from "./api/admin/auth";
 import { handleListOffers, handleGetOffer, handleUpdateOffer } from "./api/admin/offers";
 import { handleListRequests, handleGetRequest, handleUpdateRequest } from "./api/admin/requests";
-import { handleListSchools, handleGetSchool, handleUpdateSchool } from "./api/admin/schools";
+import { handleListSchools, handleGetSchool, handleUpdateSchool, handleCreateSchoolAdmin } from "./api/admin/schools";
 import { handleListVolunteers, handleUpdateVolunteer } from "./api/admin/volunteers";
 import { handleListMatches, handleCreateMatch, handleUpdateMatch } from "./api/admin/matches";
 import { handleListAdmins, handleCreateAdmin, handleDeleteAdmin } from "./api/admin/admins";
@@ -51,6 +51,7 @@ export default {
       // ---- admin: schools ----
       if (seg[0] === "api" && seg[1] === "admin" && seg[2] === "schools") {
         if (seg.length === 3 && method === "GET") return await handleListSchools(request, env);
+        if (seg.length === 3 && method === "POST") return await handleCreateSchoolAdmin(request, env);
         if (seg.length === 4 && method === "GET") return await handleGetSchool(request, env, seg[3]);
         if (seg.length === 4 && method === "PATCH") return await handleUpdateSchool(request, env, seg[3]);
         if (seg.length === 5 && seg[4] === "send-welcome" && method === "POST") {

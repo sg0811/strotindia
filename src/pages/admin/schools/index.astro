@@ -1,12 +1,73 @@
 ---
 import AdminLayout from "../../../layouts/AdminLayout.astro";
-import { CITIES } from "../../../shared/formOptions";
+import { CITIES, SCHOOL_BOARDS, SCHOOL_CLASS_RANGES } from "../../../shared/formOptions";
 ---
 
 <AdminLayout title="Schools" activeNav="schools">
   <div class="admin-header">
     <h1>School Partners</h1>
-    <a class="btn btn-tertiary btn-sm" href="/api/admin/export/schools" download>Export CSV</a>
+    <div style="display:flex;gap:var(--space-2);">
+      <button type="button" class="btn btn-primary btn-sm" id="toggle-add-school">Add School</button>
+      <a class="btn btn-tertiary btn-sm" href="/api/admin/export/schools" download>Export CSV</a>
+    </div>
+  </div>
+
+  <div class="admin-card" id="add-school-card" hidden>
+    <h2>Add a School</h2>
+    <p style="font-size:var(--text-sm);color:var(--color-ink-soft);margin-bottom:var(--space-4);">
+      Use this when your team approaches a school directly, rather than the school submitting the public form.
+    </p>
+    <form id="create-school-form" class="admin-toolbar">
+      <div class="field">
+        <label for="cs-school-name">School Name</label>
+        <input type="text" id="cs-school-name" name="schoolName" required />
+      </div>
+      <div class="field">
+        <label for="cs-city">City</label>
+        <input type="text" id="cs-city" name="city" list="cs-city-list" required />
+        <datalist id="cs-city-list">{CITIES.map((c) => <option value={c} />)}</datalist>
+      </div>
+      <div class="field">
+        <label for="cs-locality">Locality</label>
+        <input type="text" id="cs-locality" name="locality" required />
+      </div>
+      <div class="field">
+        <label for="cs-coordinator-name">Coordinator Name</label>
+        <input type="text" id="cs-coordinator-name" name="coordinatorName" required />
+      </div>
+      <div class="field">
+        <label for="cs-coordinator-role">Coordinator Role</label>
+        <input type="text" id="cs-coordinator-role" name="coordinatorRole" placeholder="e.g. Principal, Teacher" />
+      </div>
+      <div class="field">
+        <label for="cs-mobile">Mobile Number</label>
+        <input type="text" id="cs-mobile" name="mobileNumber" required />
+      </div>
+      <div class="field">
+        <label for="cs-email">Email</label>
+        <input type="email" id="cs-email" name="email" placeholder="coordinator@school.edu" />
+      </div>
+      <div class="field">
+        <label for="cs-board">Board</label>
+        <select id="cs-board" name="board">
+          <option value="">Not specified</option>
+          {SCHOOL_BOARDS.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="cs-classes">Classes Offered</label>
+        <select id="cs-classes" name="classesOffered">
+          <option value="">Not specified</option>
+          {SCHOOL_CLASS_RANGES.map((c) => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="cs-note">Note (optional)</label>
+        <textarea id="cs-note" name="note" rows="2"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Add School</button>
+    </form>
+    <p id="create-school-msg" class="admin-error" hidden></p>
   </div>
 
   <form class="admin-toolbar" id="filter-form">
@@ -93,6 +154,41 @@ import { CITIES } from "../../../shared/formOptions";
   (async () => {
     const session = await requireAuth();
     if (!session) return;
+
+    document.getElementById("toggle-add-school")?.addEventListener("click", () => {
+      const card = document.getElementById("add-school-card")!;
+      card.hidden = !card.hidden;
+    });
+
+    document.getElementById("create-school-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const fd = new FormData(form);
+      const msg = document.getElementById("create-school-msg")!;
+      msg.hidden = true;
+      try {
+        const data = await apiFetch("/api/admin/schools", {
+          method: "POST",
+          body: JSON.stringify({
+            schoolName: fd.get("schoolName"),
+            city: fd.get("city"),
+            locality: fd.get("locality"),
+            coordinatorName: fd.get("coordinatorName"),
+            coordinatorRole: fd.get("coordinatorRole"),
+            mobileNumber: fd.get("mobileNumber"),
+            email: fd.get("email"),
+            board: fd.get("board"),
+            classesOffered: fd.get("classesOffered"),
+            note: fd.get("note"),
+          }),
+        });
+        window.location.href = `/admin/school-detail/?ref=${encodeURIComponent(data.referenceNumber)}`;
+      } catch (err: any) {
+        msg.textContent = err.message || "Failed to add school.";
+        msg.hidden = false;
+      }
+    });
+
     document.getElementById("filter-form")?.addEventListener("submit", (e) => {
       e.preventDefault();
       load(1);

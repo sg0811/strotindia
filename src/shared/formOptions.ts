@@ -72,6 +72,16 @@ export const REQUEST_MATERIAL_TYPES = [
   "Other",
 ] as const;
 
+export const SCHOOL_BOARDS = ["SSC (State Board)", "CBSE", "ICSE", "IB", "Other"] as const;
+
+export const SCHOOL_CLASS_RANGES = [
+  "Up to Class 8",
+  "Up to Class 10",
+  "Up to Class 12",
+  "Class 11-12 Only",
+  "Other",
+] as const;
+
 export const SCHOOL_PARTICIPATION_TYPES = [
   "Identify Student Resource Requirements",
   "Submit Requests for Students",

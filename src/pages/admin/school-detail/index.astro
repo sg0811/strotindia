@@ -12,6 +12,7 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
 
 <script>
   import { requireAuth, apiFetch, fmtDate, escapeHtml } from "../../../scripts/adminClient";
+  import { SCHOOL_BOARDS, SCHOOL_CLASS_RANGES } from "../../../shared/formOptions";
 
   const SCHOOL_STATUSES = ["Submitted", "Contacted", "Active Partner", "Inactive"];
 
@@ -43,6 +44,8 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                   <dt>Coordinator</dt><dd>${escapeHtml(s.coordinator_name)} ${s.coordinator_role ? `(${escapeHtml(s.coordinator_role)})` : ""}</dd>
                   <dt>Mobile</dt><dd>${escapeHtml(s.mobile_number)}</dd>
                   <dt>Email</dt><dd>${escapeHtml(s.email || "—")}</dd>
+                  <dt>Board</dt><dd>${escapeHtml(s.board || "—")}</dd>
+                  <dt>Classes Offered</dt><dd>${escapeHtml(s.classes_offered || "—")}</dd>
                   <dt>Participation</dt><dd>${data.participationTypes.join(", ") || "—"}</dd>
                   <dt>Requirements</dt><dd>${escapeHtml(s.current_requirements_note || "—")}</dd>
                   <dt>Note</dt><dd>${escapeHtml(s.additional_note || "—")}</dd>
@@ -77,24 +80,39 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                 <p id="status-msg" class="admin-error" hidden></p>
               </div>
               <div class="admin-card">
+                <h2>School Info</h2>
+                <div class="field">
+                  <label for="school-email">School email</label>
+                  <input type="email" id="school-email" value="${escapeHtml(s.email || "")}" placeholder="coordinator@school.edu" />
+                </div>
+                <div class="field">
+                  <label for="school-board">Board</label>
+                  <select id="school-board">
+                    <option value="">Not specified</option>
+                    ${SCHOOL_BOARDS.map((b) => `<option value="${b}" ${s.board === b ? "selected" : ""}>${b}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="school-classes">Classes Offered</label>
+                  <select id="school-classes">
+                    <option value="">Not specified</option>
+                    ${SCHOOL_CLASS_RANGES.map((c) => `<option value="${c}" ${s.classes_offered === c ? "selected" : ""}>${c}</option>`).join("")}
+                  </select>
+                </div>
+                <button type="button" class="btn btn-tertiary btn-sm" id="save-email">Save</button>
+                <p id="email-msg" class="admin-error" hidden></p>
+              </div>
+              <div class="admin-card">
                 <h2>Outreach</h2>
                 <p style="font-size:var(--text-sm);color:var(--color-ink-soft);margin-bottom:var(--space-4);">
                   Sends a briefing email with the school partnership form link, the student request
                   form link, and printable brochures (English, Hindi, Marathi) attached.
                 </p>
-                <div class="field">
-                  <label for="school-email">School email</label>
-                  <input type="email" id="school-email" value="${escapeHtml(s.email || "")}" placeholder="coordinator@school.edu" />
-                </div>
-                <button type="button" class="btn btn-tertiary btn-sm" id="save-email">Save Email</button>
-                <p id="email-msg" class="admin-error" hidden></p>
-                <div style="margin-top:var(--space-4);">
-                  ${
-                    s.email
-                      ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
-                      : `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Add an email above to enable sending.</p>`
-                  }
-                </div>
+                ${
+                  s.email
+                    ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
+                    : `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Add an email in School Info above to enable sending.</p>`
+                }
                 <p id="outreach-msg" class="admin-error" hidden></p>
               </div>
             </div>
@@ -105,6 +123,8 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
           const btn = e.target as HTMLButtonElement;
           const msg = document.getElementById("email-msg")!;
           const email = (document.getElementById("school-email") as HTMLInputElement).value;
+          const board = (document.getElementById("school-board") as HTMLSelectElement).value;
+          const classesOffered = (document.getElementById("school-classes") as HTMLSelectElement).value;
           msg.hidden = true;
           btn.disabled = true;
           const original = btn.textContent;
@@ -112,11 +132,11 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
           try {
             await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}`, {
               method: "PATCH",
-              body: JSON.stringify({ email }),
+              body: JSON.stringify({ email, board, classesOffered }),
             });
             await load();
           } catch (err: any) {
-            msg.textContent = err.message || "Failed to save email.";
+            msg.textContent = err.message || "Failed to save.";
             msg.hidden = false;
             btn.disabled = false;
             btn.textContent = original;
