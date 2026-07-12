@@ -1,5 +1,11 @@
 export const CITIES = ["Pune", "Pimpri-Chinchwad", "Other"] as const;
 
+export const COLLECTION_ADDRESSES: Record<string, string> = {
+  Pune: "D 1103, Marvel Citrine, Rakshak Nagar, Kharadi, Pune - 411014 (+91 95996 92405), Attention: STROT India",
+  "Pimpri-Chinchwad": "D 1103, Marvel Citrine, Rakshak Nagar, Kharadi, Pune - 411014 (+91 95996 92405), Attention: STROT India",
+  Other: "D 1103, Marvel Citrine, Rakshak Nagar, Kharadi, Pune - 411014 (+91 95996 92405), Attention: STROT India",
+};
+
 export const OFFER_MATERIAL_TYPES = [
   "NCERT / Curriculum Books",
   "Reference Books",

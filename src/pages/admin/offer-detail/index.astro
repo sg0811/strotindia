@@ -12,6 +12,13 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
 
 <script>
   import { requireAuth, apiFetch, fmtDate, escapeHtml } from "../../../scripts/adminClient";
+  import { COLLECTION_ADDRESSES } from "../../../shared/formOptions";
+
+  function whatsAppLink(mobileNumber: string, text: string): string {
+    let digits = mobileNumber.replace(/\D/g, "");
+    if (digits.length === 10) digits = `91${digits}`;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  }
 
   const OFFER_STATUSES = [
     "Submitted", "Under Review", "Available", "Potential Match", "Matched",
@@ -91,6 +98,20 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                 </div>
                 <button type="button" class="btn btn-primary btn-sm" id="save-status">Save Status</button>
                 <p id="status-msg" class="admin-error" hidden></p>
+              </div>
+              <div class="admin-card">
+                <h2>Notify Giver</h2>
+                <p style="font-size:var(--text-sm);color:var(--color-ink-soft);margin-bottom:var(--space-4);">
+                  Opens WhatsApp with a message asking ${escapeHtml(o.giver_name)} to send or drop off the books at our
+                  collection address. You review and send it yourself in WhatsApp — nothing goes out automatically.
+                </p>
+                <a class="btn btn-secondary btn-sm" id="notify-giver" target="_blank" rel="noopener"
+                   href="${whatsAppLink(
+                     o.mobile_number,
+                     `Hi ${o.giver_name}, thank you for offering to share your books/study material with STROT!\n\nCould you please send or drop off the books at:\n${COLLECTION_ADDRESSES[o.city] || COLLECTION_ADDRESSES.Other}\n\nYour reference: ${o.reference_number}\n\nOnce we receive them, we'll take it from there — thank you for helping students get access to resources they need!\n\n— Team STROT`
+                   )}">
+                  Open WhatsApp Message
+                </a>
               </div>
             </div>
           </div>
