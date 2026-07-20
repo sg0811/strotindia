@@ -3,6 +3,7 @@ import { generateReferenceNumber } from "../lib/referenceNumber";
 import {
   collectMulti,
   jsonResponse,
+  optionalEmail,
   optionalString,
   requireConsent,
   requireMobile,
@@ -33,6 +34,7 @@ export async function handleCreateOffer(request: Request, env: Env): Promise<Res
   try {
     const giverName = requireString(form, "giver_name", 120);
     const mobileNumber = requireMobile(form);
+    const email = optionalEmail(form);
     const city = requireOneOf(form, "city", CITIES);
     const locality = requireString(form, "locality", 120);
     const materialTypes = collectMulti(form, "material_types", OFFER_MATERIAL_TYPES);
@@ -58,11 +60,11 @@ export async function handleCreateOffer(request: Request, env: Env): Promise<Res
 
     const offerResult = await env.DB.prepare(
       `INSERT INTO resource_offers
-        (reference_number, giver_name, mobile_number, city, locality, quantity_range, condition, description, status, consent_record_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?)
+        (reference_number, giver_name, mobile_number, email, city, locality, quantity_range, condition, description, status, consent_record_id)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Submitted', ?)
        RETURNING id;`
     )
-      .bind(referenceNumber, giverName, mobileNumber, city, locality, quantityRange, condition, description, consentId)
+      .bind(referenceNumber, giverName, mobileNumber, email, city, locality, quantityRange, condition, description, consentId)
       .first<{ id: number }>();
 
     const offerId = offerResult?.id;

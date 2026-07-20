@@ -12,7 +12,7 @@ import { handleListMatches, handleCreateMatch, handleUpdateMatch } from "./api/a
 import { handleListAdmins, handleCreateAdmin, handleDeleteAdmin } from "./api/admin/admins";
 import { handleExport } from "./api/admin/export";
 import { handleGetImage } from "./api/admin/images";
-import { handleSendSchoolOutreach } from "./api/admin/outreach";
+import { handleSendSchoolOutreach, handleSendOfferThankYou } from "./api/admin/outreach";
 import { jsonResponse } from "./lib/validate";
 
 export default {
@@ -39,6 +39,9 @@ export default {
         if (seg.length === 3 && method === "GET") return await handleListOffers(request, env);
         if (seg.length === 4 && method === "GET") return await handleGetOffer(request, env, seg[3]);
         if (seg.length === 4 && method === "PATCH") return await handleUpdateOffer(request, env, seg[3]);
+        if (seg.length === 5 && seg[4] === "send-thank-you" && method === "POST") {
+          return await handleSendOfferThankYou(request, env, seg[3]);
+        }
       }
 
       // ---- admin: requests ----

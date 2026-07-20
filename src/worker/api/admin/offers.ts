@@ -97,7 +97,7 @@ export async function handleUpdateOffer(request: Request, env: Env, ref: string)
   const session = await requireAdmin(request, env.ADMIN_SESSION_SECRET);
   if (session instanceof Response) return session;
 
-  let body: { status?: string; note?: string };
+  let body: { status?: string; note?: string; email?: string };
   try {
     body = await request.json();
   } catch {
@@ -122,6 +122,14 @@ export async function handleUpdateOffer(request: Request, env: Env, ref: string)
         `INSERT INTO status_history (entity_type, entity_id, old_status, new_status, changed_by_admin_id, note) VALUES ('offer', ?, ?, ?, ?, ?);`
       )
         .bind(offer.id, offer.status, body.status, session.adminId, body.note ?? null)
+        .run();
+    }
+
+    if (body.email !== undefined) {
+      const email = body.email.trim();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ValidationError("Invalid email address");
+      await env.DB.prepare(`UPDATE resource_offers SET email = ?, updated_at = datetime('now') WHERE id = ?;`)
+        .bind(email || null, offer.id)
         .run();
     }
 

@@ -102,3 +102,57 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
     return jsonResponse({ ok: false, error: "Something went wrong. Please try again." }, 500);
   }
 }
+
+export async function handleSendOfferThankYou(request: Request, env: Env, ref: string): Promise<Response> {
+  const session = await requireAdmin(request, env.ADMIN_SESSION_SECRET);
+  if (session instanceof Response) return session;
+
+  try {
+    const offer = await env.DB.prepare(
+      `SELECT reference_number, giver_name, email FROM resource_offers WHERE reference_number = ?;`
+    )
+      .bind(ref)
+      .first<{ reference_number: string; giver_name: string; email: string | null }>();
+
+    if (!offer) throw new ValidationError("Offer not found");
+    if (!offer.email) throw new ValidationError("This offer has no email on file — nothing to send to");
+
+    const html = `
+      <div style="font-family:'Segoe UI',sans-serif;max-width:560px;color:#1B2624;">
+        <p style="color:#0C7A44;font-weight:700;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;margin:0 0 10px;">STROT · From Sources to Resources</p>
+        <h2 style="font-family:Georgia,serif;color:#0A5636;margin:0 0 16px;">Thank you for offering to share your books</h2>
+        <p style="color:#4E5F59;line-height:1.6;">Dear ${offer.giver_name},</p>
+        <p style="color:#4E5F59;line-height:1.6;">
+          Thank you for offering to share your books and study material through STROT. We've received your
+          submission and our team will review the details.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;background:#E1F2E8;padding:14px 18px;border-radius:10px;">
+          We'll get in touch within <strong>3–5 business days</strong> to coordinate collection or drop-off.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;">Your reference: <strong>${offer.reference_number}</strong></p>
+        <p style="color:#4E5F59;line-height:1.6;">
+          Questions in the meantime? Just reply to this email, or reach us on WhatsApp at
+          <a href="https://wa.me/919599692405" style="color:#0C7A44;">+91 95996 92405</a>.
+        </p>
+        <p style="color:#4E5F59;line-height:1.6;">Thank you for helping the right books reach the right students.</p>
+        <p style="color:#7C8B84;font-size:13px;margin-top:32px;">— Team STROT · strotindia.org</p>
+      </div>
+    `;
+
+    const result = await sendEmail(env, {
+      to: offer.email,
+      subject: "Thank you for your book offer — Team STROT will be in touch soon",
+      html,
+    });
+
+    if (!result.ok) {
+      return jsonResponse({ ok: false, error: result.error || "Failed to send email" }, 502);
+    }
+
+    return jsonResponse({ ok: true });
+  } catch (err) {
+    if (err instanceof ValidationError) return jsonResponse({ ok: false, error: err.message }, 400);
+    console.error("offer thank-you send failed", err);
+    return jsonResponse({ ok: false, error: "Something went wrong. Please try again." }, 500);
+  }
+}

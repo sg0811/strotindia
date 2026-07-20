@@ -18,6 +18,15 @@ export function optionalString(form: FormData, field: string, maxLen = 2000): st
   return value.trim().slice(0, maxLen);
 }
 
+export function optionalEmail(form: FormData, field = "email", maxLen = 200): string | null {
+  const value = optionalString(form, field, maxLen);
+  if (!value) return null;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+    throw new ValidationError(`${field} must be a valid email address`);
+  }
+  return value;
+}
+
 export function requireOneOf(form: FormData, field: string, allowed: readonly string[]): string {
   const value = requireString(form, field, 60);
   if (!allowed.includes(value)) {
