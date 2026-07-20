@@ -12,7 +12,7 @@ import { handleListMatches, handleCreateMatch, handleUpdateMatch } from "./api/a
 import { handleListAdmins, handleCreateAdmin, handleDeleteAdmin } from "./api/admin/admins";
 import { handleExport } from "./api/admin/export";
 import { handleGetImage } from "./api/admin/images";
-import { handleSendSchoolOutreach, handleSendOfferThankYou } from "./api/admin/outreach";
+import { handleSendSchoolOutreach, handleSendCombinedSchoolOutreach, handleSendOfferThankYou } from "./api/admin/outreach";
 import { jsonResponse } from "./lib/validate";
 
 export default {
@@ -55,6 +55,9 @@ export default {
       if (seg[0] === "api" && seg[1] === "admin" && seg[2] === "schools") {
         if (seg.length === 3 && method === "GET") return await handleListSchools(request, env);
         if (seg.length === 3 && method === "POST") return await handleCreateSchoolAdmin(request, env);
+        if (seg.length === 4 && seg[3] === "send-combined-outreach" && method === "POST") {
+          return await handleSendCombinedSchoolOutreach(request, env);
+        }
         if (seg.length === 4 && method === "GET") return await handleGetSchool(request, env, seg[3]);
         if (seg.length === 4 && method === "PATCH") return await handleUpdateSchool(request, env, seg[3]);
         if (seg.length === 5 && seg[4] === "send-welcome" && method === "POST") {
