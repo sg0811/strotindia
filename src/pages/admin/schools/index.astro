@@ -121,7 +121,7 @@ import { CITIES, SCHOOL_BOARDS, SCHOOL_CLASS_RANGES } from "../../../shared/form
       const totalPages = Math.max(1, Math.ceil(data.total / data.pageSize));
       container.innerHTML = `
         <div class="admin-table-wrap"><div class="table-scroll"><table class="admin-table">
-          <thead><tr><th>Reference</th><th>School</th><th>Coordinator</th><th>City</th><th>Participation</th><th>Status</th><th>Submitted</th></tr></thead>
+          <thead><tr><th>Reference</th><th>School</th><th>Coordinator</th><th>City</th><th>Participation</th><th>Status</th><th>Submitted</th><th>Outreach</th></tr></thead>
           <tbody>
             ${data.schools
               .map(
@@ -133,6 +133,13 @@ import { CITIES, SCHOOL_BOARDS, SCHOOL_CLASS_RANGES } from "../../../shared/form
                   <td>${s.participationTypes.join(", ")}</td>
                   <td><span class="status-pill">${s.status}</span></td>
                   <td>${fmtDate(s.created_at)}</td>
+                  <td>${
+                    s.outreach_sent_at
+                      ? `<span style="color:var(--color-ink-faint);font-size:var(--text-sm);">Sent ${fmtDate(s.outreach_sent_at)}</span>`
+                      : s.email
+                        ? `<button type="button" class="btn btn-secondary btn-sm send-outreach-btn" data-ref="${encodeURIComponent(s.reference_number)}">Send Outreach</button>`
+                        : `<span style="color:var(--color-ink-faint);font-size:var(--text-sm);">No email</span>`
+                  }</td>
                 </tr>`
               )
               .join("")}
@@ -146,6 +153,23 @@ import { CITIES, SCHOOL_BOARDS, SCHOOL_CLASS_RANGES } from "../../../shared/form
       `;
       document.getElementById("prev-page")?.addEventListener("click", () => load(page - 1));
       document.getElementById("next-page")?.addEventListener("click", () => load(page + 1));
+
+      container.querySelectorAll<HTMLButtonElement>(".send-outreach-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ref = btn.dataset.ref!;
+          btn.disabled = true;
+          const original = btn.textContent;
+          btn.textContent = "Sending…";
+          try {
+            await apiFetch(`/api/admin/schools/${ref}/send-welcome`, { method: "POST" });
+            await load(page);
+          } catch (err: any) {
+            btn.disabled = false;
+            btn.textContent = original;
+            alert(err.message || "Failed to send outreach email.");
+          }
+        });
+      });
     } catch (err: any) {
       container.innerHTML = `<p class="admin-error">${err.message || "Failed to load schools."}</p>`;
     }

@@ -35,7 +35,7 @@ export async function handleListSchools(request: Request, env: Env): Promise<Res
     .first<{ total: number }>();
 
   const { results } = await env.DB.prepare(
-    `SELECT id, reference_number, school_name, coordinator_name, mobile_number, city, locality, status, created_at
+    `SELECT id, reference_number, school_name, coordinator_name, mobile_number, city, locality, status, created_at, email, outreach_sent_at
      FROM school_partners ${where} ORDER BY created_at DESC LIMIT ? OFFSET ?;`
   )
     .bind(...binds, PAGE_SIZE, (page - 1) * PAGE_SIZE)

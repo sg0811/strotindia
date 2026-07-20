@@ -4,6 +4,7 @@ import { jsonResponse, ValidationError } from "../../lib/validate";
 import { sendEmail } from "../../lib/email";
 
 const SITE_URL = "https://strotindia.org";
+const SUPPORT_BCC = "support@strotindia.org";
 
 async function fetchAssetAsBase64(env: Env, path: string): Promise<string> {
   const res = await env.ASSETS.fetch(new Request(`https://assets.local${path}`));
@@ -80,6 +81,7 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
 
     const result = await sendEmail(env, {
       to: school.email,
+      bcc: SUPPORT_BCC,
       subject: `Partner with STROT — help students at ${school.school_name} access learning resources`,
       html,
       attachments: [
@@ -94,6 +96,10 @@ export async function handleSendSchoolOutreach(request: Request, env: Env, ref: 
     if (!result.ok) {
       return jsonResponse({ ok: false, error: result.error || "Failed to send email" }, 502);
     }
+
+    await env.DB.prepare(`UPDATE school_partners SET outreach_sent_at = datetime('now') WHERE reference_number = ?;`)
+      .bind(ref)
+      .run();
 
     return jsonResponse({ ok: true });
   } catch (err) {

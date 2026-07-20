@@ -109,9 +109,12 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
                   form link, and printable brochures (English, Hindi, Marathi) attached.
                 </p>
                 ${
-                  s.email
-                    ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
-                    : `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Add an email in School Info above to enable sending.</p>`
+                  s.outreach_sent_at
+                    ? `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Sent on ${fmtDate(s.outreach_sent_at)}</p>
+                       <button type="button" class="btn btn-tertiary btn-sm" id="send-outreach">Resend</button>`
+                    : s.email
+                      ? `<button type="button" class="btn btn-secondary btn-sm" id="send-outreach">Send Outreach Email</button>`
+                      : `<p style="color:var(--color-ink-faint);font-size:var(--text-sm);">Add an email in School Info above to enable sending.</p>`
                 }
                 <p id="outreach-msg" class="admin-error" hidden></p>
               </div>
@@ -151,7 +154,7 @@ import AdminLayout from "../../../layouts/AdminLayout.astro";
           btn.textContent = "Sending…";
           try {
             await apiFetch(`/api/admin/schools/${encodeURIComponent(ref!)}/send-welcome`, { method: "POST" });
-            btn.textContent = "Sent ✓";
+            await load();
           } catch (err: any) {
             msg.textContent = err.message || "Failed to send.";
             msg.hidden = false;

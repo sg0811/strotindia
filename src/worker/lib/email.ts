@@ -9,6 +9,7 @@ export interface EmailAttachment {
 
 export interface SendEmailInput {
   to: string | string[];
+  bcc?: string | string[];
   subject: string;
   html: string;
   text?: string;
@@ -34,6 +35,7 @@ export async function sendEmail(env: Env, input: SendEmailInput): Promise<{ ok: 
       body: JSON.stringify({
         from: FROM_ADDRESS,
         to: Array.isArray(input.to) ? input.to : [input.to],
+        bcc: input.bcc ? (Array.isArray(input.bcc) ? input.bcc : [input.bcc]) : undefined,
         subject: input.subject,
         html: input.html,
         text: input.text,
