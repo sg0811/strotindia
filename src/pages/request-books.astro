@@ -248,6 +248,15 @@ import {
 </style>
 
 <script>
+  const prefill = new URLSearchParams(window.location.search);
+  const resourceId = prefill.get("resource_id");
+  const resourceTitle = prefill.get("resource_title");
+  const requirement = document.getElementById("specific_requirement") as HTMLTextAreaElement | null;
+  if (resourceId && /^STR-\d{4}$/.test(resourceId) && requirement) {
+    const safeTitle = (resourceTitle || "the listed resource").slice(0, 180);
+    requirement.value = `I would like to request ${safeTitle} (STROT resource ID: ${resourceId}).`;
+  }
+
   const form = document.getElementById("request-form-el") as HTMLFormElement | null;
   const statusEl = document.getElementById("request-form-status");
   const confirmationEl = document.getElementById("request-confirmation");
