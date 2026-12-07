@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const entries = [
+["BITSAT","PCM / English / Reasoning","PW","BITSAT Chapterwise Solved Papers (2005–2025)"],
+["CBSE / NCERT","Chemistry","Oswaal","CBSE Chemistry Question Bank – XII (2026 exam)"],
+["CBSE / NCERT","Chemistry","NCERT","Chemistry Part I – XI|Chemistry Part I – XII|Chemistry Part II – XI|Chemistry Part II – XII"],
+["CBSE / NCERT","Chemistry","Balaji","NCERT Exemplar Chemistry – XII"],
+["CBSE / NCERT","Chemistry","Comprehensive","Practical Chemistry – XI|Practical Chemistry – XII"],
+["CBSE / NCERT","English","NCERT","Flamingo – XII|Footprints without Feet – X|Vistas – XII"],
+["CBSE / NCERT","Mathematics","Arihant","All in One Mathematics – XI (2024 exam)|All in One Mathematics – XII (2024 exam)"],
+["CBSE / NCERT","Mathematics","Oswaal","CBSE Mathematics Question Bank – XII (2026 exam)"],
+["CBSE / NCERT","Mathematics","Focus Learning","Exemplar Activities in Mathematics – XI|Exemplar Activities in Mathematics – XII"],
+["CBSE / NCERT","Mathematics","NCERT","Mathematics Part I – XII|Mathematics Part II – XII|Mathematics – XI"],
+["CBSE / NCERT","PCM","Oswaal","CBSE 10 Years Solved Papers – XII Science PCM (2016–2025)"],
+["CBSE / NCERT","Physical Education","Vishvas","A Textbook of Physical Education – XII"],
+["CBSE / NCERT","Physical Education","Oswaal","CBSE 15 Sample Papers Physical Education – XII (2026 exam)|CBSE Physical Education Question Bank – XII (2026 exam)"],
+["CBSE / NCERT","Physics","Arihant","All in One Physics – XII (2024 exam)"],
+["CBSE / NCERT","Physics","Oswaal","CBSE Physics Question Bank – XII (2026 exam)"],
+["CBSE / NCERT","Physics","NCERT","Physics Part I – XI|Physics Part I – XII|Physics Part II – XI|Physics Part II – XII"],
+["CBSE / NCERT","Physics","Comprehensive","Practical Physics – XII"],
+["JEE Main / Advanced","Chemistry","Balaji","Advanced Problems in Organic Chemistry – Solution Manual"],
+["JEE Main / Advanced","Chemistry","Bakliwal Tutorials","Chemistry Module 1|Chemistry Module 2|Chemistry Module 3|Chemistry Module 4|Chemistry Module 5|Chemistry Module 6"],
+["JEE Main / Advanced","Chemistry","Cengage DPP","Inorganic Chemistry Part I"],
+["JEE Main / Advanced","Chemistry","PW","JEE Chemistry 5 Years (2019–2023)"],
+["JEE Main / Advanced","Chemistry","Balaji","Physical Chemistry Chapterwise PYQs – 14 Years"],
+["JEE Main / Advanced","Chemistry","Cengage DPP","Physical Chemistry Part I"],
+["JEE Main / Advanced","Chemistry","Cengage / BYJU’S","Physical Chemistry Part I"],
+["JEE Main / Advanced","Chemistry","Balaji","Problems in Physical Chemistry – Narendra Avasthi"],
+["JEE Main / Advanced","Mathematics","Cengage DPP","Algebra"],
+["JEE Main / Advanced","Mathematics","Cengage","Algebra (3rd edition)"],
+["JEE Main / Advanced","Mathematics","Cengage DPP","Calculus"],
+["JEE Main / Advanced","Mathematics","Cengage / BYJU’S","Calculus"],
+["JEE Main / Advanced","Mathematics","Cengage","Calculus (3rd edition)"],
+["JEE Main / Advanced","Mathematics","PW","JEE Main Mathematics – All 124 Shifts"],
+["JEE Main / Advanced","Mathematics","Bakliwal Tutorials","Mathematics Module 1|Mathematics Module 2|Mathematics Module 3|Mathematics Module 4|Mathematics Module 5|Mathematics Module 6"],
+["JEE Main / Advanced","Mathematics","Arpita’s Science Academy","Mathematics Vol. 3 (Class XI)"],
+["JEE Main / Advanced","Mathematics","Cengage / BYJU’S","Trigonometry"],
+["JEE Main / Advanced","Mathematics","Cengage DPP","Trigonometry"],
+["JEE Main / Advanced","Mathematics","Cengage","Trigonometry (3rd edition)"],
+["JEE Main / Advanced","Mathematics","Cengage DPP","Vectors and 3D Geometry"],
+["JEE Main / Advanced","Mathematics","Cengage / BYJU’S","Vectors and 3D Geometry"],
+["JEE Main / Advanced","PCM","Arihant","11 Years JEE Advanced & IIT JEE Solved Papers (2011–2021)|JEE Main 12 Years Solved Papers (2013–2024)"],
+["JEE Main / Advanced","Physics","Bharati Bhawan","Concepts of Physics Vol. 2 – H.C. Verma"],
+["JEE Main / Advanced","Physics","Cengage DPP","Electrostatics and Current Electricity"],
+["JEE Main / Advanced","Physics","Cengage / BYJU’S","Electrostatics and Current Electricity"],
+["JEE Main / Advanced","Physics","PW","JEE Physics 5 Years (2019–2023)"],
+["JEE Main / Advanced","Physics","Cengage DPP","Magnetism and Electromagnetic Induction"],
+["JEE Main / Advanced","Physics","Cengage / BYJU’S","Magnetism and Electromagnetic Induction"],
+["JEE Main / Advanced","Physics","Cengage DPP","Mechanics I"],
+["JEE Main / Advanced","Physics","Cengage / BYJU’S","Mechanics I"],
+["JEE Main / Advanced","Physics","Cengage DPP","Mechanics II"],
+["JEE Main / Advanced","Physics","Cengage / BYJU’S","Mechanics II|Optics and Modern Physics"],
+["JEE Main / Advanced","Physics","Bakliwal Tutorials","Physics Module 1|Physics Module 2|Physics Module 3|Physics Module 4|Physics Module 5|Physics Module 6"],
+["JEE Main / Advanced","Physics","Arpita’s Science Academy","Physics Vol. 2 (Class XI)"],
+["JEE Main / Advanced","Physics","Arihant","Problems in General Physics – I.E. Irodov"],
+["JEE Main / Advanced","Subject to verify","Disha","23 Previous Years JEE Main Solved Papers (2002–2024)"],
+["MHT-CET","Chemistry","Target","MHT-CET Chemistry"],
+["MHT-CET","Mathematics","Dnyanmudra Tutorials","MHT-CET Mathematics"],
+["MHT-CET","Mathematics","Target","MHT-CET Mathematics"],
+["MHT-CET","Physics","Target","MHT-CET Physics"],
+["Maharashtra State Board","Chemistry","Navneet","Chemistry Digest Part I – XII"],
+["Maharashtra State Board","Chemistry","Balbharati","Chemistry – XII"],
+["Maharashtra State Board","English","Balbharati","English Yuvakbharati – XII"],
+["Maharashtra State Board","Mathematics","Navneet","Mathematics and Statistics Digest Part I – XII"],
+["Maharashtra State Board","Mathematics","Balbharati","Mathematics and Statistics Part 2 – XII"],
+["Maharashtra State Board","Physics","Navneet","Physics Digest Part I – XII"],
+["Maharashtra State Board","Physics","Balbharati","Physics – XI|Physics – XII"]
+];
+const books = entries.flatMap(([category,subject,publisher,titles]) => titles.split("|").map(title => ({category,subject,publisher,title}))).map((book,index)=>({...book,id:"STR-"+String(index+1).padStart(4,"0")}));
+const categories=[...new Set(books.map(b=>b.category))].sort();
+const subjects=[...new Set(books.map(b=>b.subject))].sort();
+const publishers=[...new Set(books.map(b=>b.publisher))].sort();
+---
+<BaseLayout title="Available Books" description="Browse donated academic books and study resources shared with STROT for reuse by students in Pune and PCMC.">
+<section class="section"><div class="container">
+<p class="eyebrow">From Sources to Resources</p>
+<h1>Available Books &amp; Study Resources</h1>
+<p class="lede">Browse our first collection of textbooks, JEE and MHT-CET preparation resources, reference books and coaching modules.</p>
+<div class="stock-note" role="note"><strong>Initial catalogue — verification in progress.</strong> These titles were identified from photographs. Physical stock, quantity, condition, editions and availability have not yet been confirmed. Resources are free and requests are subject to matching and availability.</div>
+<div class="filters">
+<label>Search books<input id="book-search" type="search" placeholder="Book, topic or resource ID"></label>
+<label>Board / exam<select id="book-category"><option value="">All categories</option>{categories.map(x=><option value={x}>{x}</option>)}</select></label>
+<label>Subject<select id="book-subject"><option value="">All subjects</option>{subjects.map(x=><option value={x}>{x}</option>)}</select></label>
+<label>Publisher<select id="book-publisher"><option value="">All publishers</option>{publishers.map(x=><option value={x}>{x}</option>)}</select></label>
+</div>
+<div class="summary"><p id="book-count" aria-live="polite">Showing {books.length} catalogue titles</p><button type="button" id="book-clear">Clear filters</button></div>
+<div class="books">
+{books.map(book=><article class="book" data-search={Object.values(book).join(" ").toLocaleLowerCase()} data-category={book.category} data-subject={book.subject} data-publisher={book.publisher}>
+<div class="book-cover" aria-hidden="true"><span>STROT</span><strong>▤</strong><small>{book.subject}</small></div>
+<div class="book-info"><p class="book-id">{book.id} · Verification pending</p><h2>{book.title}</h2><p>{book.publisher}</p><p>{book.category} · {book.subject}</p><a href={`/request-books?resource_id=${encodeURIComponent(book.id)}&resource_title=${encodeURIComponent(book.title)}#request-form`}>Request this book →</a></div>
+</article>)}
+</div>
+<p class="empty" id="book-empty" hidden>No matching books. Try adjusting the filters.</p>
+<div class="bottom"><h2>Looking for something different?</h2><p>Tell us your specific requirement and we will try to find a suitable match.</p><a class="btn btn-primary" href="/request-books">Request Books</a></div>
+</div></section>
+</BaseLayout>
+<style>
+.lede{font-size:var(--text-md);max-width:50rem;color:var(--color-ink-soft)}
+.stock-note{max-width:65rem;background:var(--color-bg-raised);padding:1rem 1.25rem;border:1px solid var(--color-line);border-left:4px solid var(--color-green);border-radius:var(--radius-sm);font-size:var(--text-sm)}
+.filters{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:1rem;margin:2rem 0 1rem}
+.filters label{min-width:0;font-size:var(--text-sm);font-weight:600}
+.filters input,.filters select{display:block;width:100%;min-width:0;padding:.7rem;margin-top:.5rem;font:inherit;color:var(--color-ink);background:var(--color-bg-raised);border:1px solid var(--color-line-strong);border-radius:var(--radius-sm)}
+.summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--color-ink-soft);font-size:var(--text-sm)}
+.summary button{border:0;background:transparent;font:inherit;text-decoration:underline;color:var(--color-green);cursor:pointer}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.book{min-width:0;display:flex;gap:1rem;background:var(--color-bg-raised);border:1px solid var(--color-line);border-radius:var(--radius-md);padding:1rem}
+.book[hidden]{display:none}
+.book-cover{width:76px;min-width:76px;height:95px;display:flex;align-items:center;justify-content:space-between;flex-direction:column;border-radius:4px;background:linear-gradient(140deg,#0a5636,#1fa855);color:#fff;padding:8px 4px;text-align:center}
+.book-cover span{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em}
+.book-cover strong{font-size:1.8rem}.book-cover small{font-size:.57rem;overflow-wrap:anywhere}
+.book-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.book-info h2{font-family:var(--font-body);font-size:1rem;line-height:1.35;margin:.15rem 0 .4rem}
+.book-info p{color:var(--color-ink-soft);font-size:.85rem;margin:0 0 .3rem}
+.book-info .book-id{font-family:var(--font-mono);font-size:.7rem;color:var(--color-ink-faint)}
+.book-info a{color:var(--color-green);font-size:.88rem;font-weight:600;text-decoration:none;margin-top:auto;padding-top:.75rem}
+.book-info a:hover{text-decoration:underline}
+.bottom{border-top:1px solid var(--color-line);padding-top:2rem;margin-top:3rem;max-width:45rem}
+.empty{padding:2rem;text-align:center;color:var(--color-ink-soft)}
+@media(max-width:950px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.filters,.books{grid-template-columns:1fr}.book-cover{width:62px;min-width:62px;height:85px}}
+</style>
+<script>
+const q=document.getElementById("book-search") as HTMLInputElement;
+const cat=document.getElementById("book-category") as HTMLSelectElement;
+const sub=document.getElementById("book-subject") as HTMLSelectElement;
+const pub=document.getElementById("book-publisher") as HTMLSelectElement;
+const cards=Array.from(document.querySelectorAll<HTMLElement>(".book"));
+function filter(){
+const term=q.value.toLocaleLowerCase().trim();let shown=0;
+for(const card of cards){const ok=(!term||card.dataset.search?.includes(term))&&(!cat.value||card.dataset.category===cat.value)&&(!sub.value||card.dataset.subject===sub.value)&&(!pub.value||card.dataset.publisher===pub.value);card.hidden=!ok;if(ok)shown++}
+document.getElementById("book-count")!.textContent=`Showing ${shown} of ${cards.length} catalogue titles`;
+document.getElementById("book-empty")!.hidden=shown!==0;
+}
+[q,cat,sub,pub].forEach(x=>x.addEventListener("input",filter));
+document.getElementById("book-clear")?.addEventListener("click",()=>{q.value="";cat.value="";sub.value="";pub.value="";filter()});
+</script>
